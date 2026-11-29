@@ -1,0 +1,1 @@
+{"answerable":false,"sentences":[],"gaps":[],"missing":"The excerpts do not mention the range or default values of ports that Kubernetes can assign for NodePort services, so they cannot answer which ports can be handed out when exposing an app on every machine's IP."}

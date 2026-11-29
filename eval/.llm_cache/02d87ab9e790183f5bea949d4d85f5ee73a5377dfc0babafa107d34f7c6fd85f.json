@@ -1,0 +1,1 @@
+{"answerable":false,"sentences":[],"gaps":[],"missing":"The excerpts do not list the built‑in importance (priority) levels that Kubernetes provides out of the box; they only describe that pods can have priority and that the feature is stable, without enumerating specific levels."}

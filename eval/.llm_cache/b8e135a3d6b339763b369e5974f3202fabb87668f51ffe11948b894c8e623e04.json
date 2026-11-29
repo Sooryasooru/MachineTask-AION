@@ -1,0 +1,1 @@
+{"answerable":true,"sentences":[{"text":"You can stop further retries by setting .spec.backoffLimit, which defaults to 6, to limit the number of attempts before the Job is marked failed.","citations":[{"chunk_id":"v1.27:concepts/workloads/controllers/job#c14","quote":"The back-off limit is set by default to 6"}]}],"gaps":[],"missing":""}

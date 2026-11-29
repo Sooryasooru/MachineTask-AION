@@ -1,0 +1,1 @@
+{"answerable":false,"sentences":[],"gaps":[],"missing":"The excerpts state that by default all rollout history is kept and can be changed via revisionHistoryLimit, but they do not specify how many past versions are retained."}

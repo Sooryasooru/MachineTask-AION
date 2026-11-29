@@ -1,0 +1,1 @@
+{"answerable":false,"sentences":[],"gaps":[],"missing":"The excerpts do not specify any size limit for stored password or certificate objects; they only discuss Secret name constraints, data/stringData fields, and storage limits for PersistentVolumeClaims, none of which address the maximum size of a password or certificate."}

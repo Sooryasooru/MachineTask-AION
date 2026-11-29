@@ -1,0 +1,1 @@
+{"answerable":false,"sentences":[],"gaps":[],"missing":"The excerpts do not discuss the autoscaler, its behavior, or whether it can consider the CPU usage of a single container versus the whole pod."}
