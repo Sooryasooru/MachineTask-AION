@@ -84,6 +84,7 @@ caught (8/8 on test).
 | After the release-name rule | 83.3% | 84.6% | 95.0% | 94.4% |
 | After the query rewrite (live) | 83.3% | 84.6% | 95.0% | 94.4% |
 | Prompt experiment, not merged (`prompt-v2`) | 75.0% | 92.3% | 95.0% | 91.7% |
+| After the stage-line fix (from holdout3's S-06) | 91.7% | 84.6% | 95.0% | 94.4% |
 
 Week one: run 3 replays run 2's recorded replies (0 live calls); only the checking
 changed. Week two: every merged change was checked question by question, and none

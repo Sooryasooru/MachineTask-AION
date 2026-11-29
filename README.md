@@ -18,19 +18,21 @@ matching pages side by side, and answers only with sentences it can point to, wo
 for word. If it can't find support, it says so.
 
 **How well it works.** The headline is holdout3: 12 questions whose facts I picked
-and checked myself, frozen before the last round of changes, and never used to
-change any code.
+and checked myself, frozen before the last round of changes. Its honest unseen score
+is the first column; one bug it exposed (S-06) was then fixed, so the second column
+is no longer unseen.
 
-| Holdout3 (12, unseen) | Result |
-|---|---|
-| Correct answers | **83.3%** (10 of 12) |
-| Questions it should refuse, refused | **100%** (3 of 3) |
-| Good questions wrongly refused | **1 of 9** (S-06) |
-| Version questions with both releases cited | **2 of 2** |
-| Quotes that match the source exactly | **100%** |
+| Holdout3 (12) | Unseen | After the S-06 fix |
+|---|---|---|
+| Correct answers | **83.3%** (10 of 12) | 91.7% (11 of 12) |
+| Questions it should refuse, refused | **3 of 3** | 3 of 3 |
+| Good questions wrongly refused | **1 of 9** | 0 of 9 |
+| Version questions with both releases cited | **2 of 2** | 2 of 2 |
+| Quotes that match the source exactly | **100%** | 100% |
 
 Across all six question sets (101 questions), nothing that should be refused was
-answered. The misses are answers that leave out a detail, plus one wrong refusal.
+answered and no good question is wrongly refused. The misses are answers that leave
+out a detail.
 Asked the way real users type, search gets weaker; that's the main open issue (see
 [Real-user wording](#real-user-wording)).
 
@@ -45,6 +47,7 @@ flowchart LR
     F1 --> U["Real-user wording<br/>search 100% → 73%"]
     U --> RW["Query rewrite<br/>no wrong refusals<br/>at the search gate"]
     RW --> P["Prompt change<br/>fixed 3, broke 3<br/>not merged"]
+    P --> S["Stage-line fix<br/>holdout3 83% → 92%"]
 ```
 
 ## How an answer is made
@@ -227,15 +230,15 @@ model was `gpt-oss-120b` on Groq's free tier. Reproduce with `make ingest && mak
 
 | | Holdout3 (12) | Holdout2 (13) | Holdout (20) | Test (36) | Practice (10) | Post-failure (10) |
 |---|---|---|---|---|---|---|
-| Used to change code? | **No** | One rule | Stage notes | Yes | Yes | Yes |
-| Correct answers | **83.3%** | 84.6% | 95.0% | 94.4% | 90.0% | 100% |
+| Used to change code? | One fix (S-06) | One rule | Stage notes | Yes | Yes | Yes |
+| Correct answers | **91.7%** (83.3% unseen) | 84.6% | 95.0% | 94.4% | 90.0% | 100% |
 | Should refuse, refused | **3 of 3** | 3 of 3 | 5 of 5 | 11 of 11 | 3 of 3 | 3 of 3 |
-| Good questions wrongly refused | **1 of 9** | 0 | 0 | 0 | 0 | 0 |
+| Good questions wrongly refused | **0** | 0 | 0 | 0 | 0 | 0 |
 | Hallucination rate (all incomplete answers) | 8.3% | 15.4% | 5.0% | 5.6% | 10.0% | 0% |
 | Version questions, both releases cited | **2 of 2** | 3 of 3 | 5 of 5 | 9 of 9 | 2 of 2 | 6 of 6 |
 | Quotes that exactly match the source | **100%** | 100% | 100% | 100% | 100% | 100% |
 | Right page in the top 5 (search only) | **100%** | 100% | 100% | 100% | 100% | 100% |
-| p95 latency (final run) | 5.2 s | 3.4 s | 2.3 s | 4.8 s | 3.9 s | 4.3 s |
+| p95 latency (final run) | 3.3 s | 3.4 s | 4.6 s | 3.0 s | 3.4 s | 3.6 s |
 
 No answer in any set answered a question it should have refused; every hallucination
 counted here is an answer that left out a required fact.
@@ -257,7 +260,7 @@ names and cites both releases.
 
 **Speed.** p95 latency in the table is from the final run, where most AI replies were
 replayed from the cache and only the questions the last changes touched ran live, so
-it mostly measures search, reranking and checking on the CPU (median 1.2–1.7 s). In a
+it mostly measures search, reranking and checking on the CPU (median 1.4–2.0 s). In a
 fully live run the slowest 5% took about 11 seconds, from the retry call and
 free-tier rate limits. `/ask` never waits more than 30 seconds.
 
@@ -278,6 +281,7 @@ differences, because the AI model isn't perfectly deterministic.
 | After the release-name rule | 83.3% | 84.6% | 95.0% | 94.4% |
 | After the query rewrite (live run) | **83.3%** | 84.6% | 95.0% | 94.4% |
 | Prompt experiment (not merged) | 75.0% | 92.3% | 95.0% | 91.7% |
+| After the stage-line fix (from S-06) | **91.7%** | 84.6% | 95.0% | 94.4% |
 
 - **Week one:** run 1 to 2 changed the design after reading traces (twin passages
   from both releases); run 2 to 3 changed only the checking, after an outside review.
@@ -291,6 +295,8 @@ differences, because the AI model isn't perfectly deterministic.
   only what each quote says. It fixed D-10, G-05 and G-10 but broke T-27 (now wrongly
   refused), G-07 and S-01, and lowered holdout3. My rule was "no regressions or it
   doesn't ship", so it lives on the `prompt-v2` branch, unmerged, with its report.
+- **The stage-line fix** came from holdout3's one wrong refusal (S-06). It triggers on
+  S-06 alone across all 101 questions, so holdout3's unseen score stays 83.3%.
 - **Nothing that passed before failed after** any merged change.
 
 Reports for each step are in `eval/` (`eval_report_*.json`).
@@ -332,7 +338,7 @@ the rewrite is for. Fifteen questions per set is small: one question is 7 points
 ### Is a confident answer more often right?
 
 No. Pooling every answered question and splitting by top reranker score, the lowest
-third was 91.7% correct, the middle 95.8%, the highest 83.3%. The score measures
+third was 91.7% correct, the middle 95.8%, the highest 84.0%. The score measures
 whether search found relevant text, which it nearly always does on my questions,
 while the remaining mistakes are answers that leave out a detail. So "most confidently
 wrong" below means "highest score among the wrong answers", not a calibrated signal.
@@ -347,9 +353,11 @@ wrong" below means "highest score among the wrong answers", not a calibrated sig
    `nodeSelector`), but it doesn't say `kubectl label`. I left my expected answer as it
    was rather than change it after seeing the result.
 
-The rest are the same kind (D-10, H-15, G-10), plus two worth naming. **S-06** is the
-only wrong refusal: 1.27 states the Memory Manager is beta, but the AI said the
-excerpts don't give its maturity. **G-05** used to cite a 1.27 passage for a claim
+The rest are the same kind (D-10, H-15, G-10), plus two worth naming. **S-06** was
+the only wrong refusal: search found four sections of the Memory Manager page but not
+its intro, where the "beta" stage line sits, so the AI rightly said the excerpts don't
+give its maturity. Maturity questions now always see their page's stage line; that
+fixed S-06 and changed nothing else. **G-05** used to cite a 1.27 passage for a claim
 about 1.31; the release-name rule now drops that sentence, and the answer is still
 missing "beta". Search found the right page every time, so every remaining mistake
 comes from the answer step.
@@ -383,7 +391,6 @@ normal format. Rebuilding the index gives identical files every time.
   search gate but can't fix a search that never finds the page.
 - **Some answers are correct but incomplete.** They leave out a flag, field or second
   limit (T-35, T-36, S-09, D-10, H-15). A prompt change fixed some and broke others.
-- **One wrong refusal on unseen questions** (S-06).
 - **A sentence can say more than its quote.** Numbers, maturity words and release
   names are checked, but not every other detail.
 - **Absence lines have no citation.** "Search found no passage about this in the 1.27
@@ -391,7 +398,7 @@ normal format. Rebuilding the index gives identical files every time.
   something missing. Code writes that sentence; the AI only signals which release had
   nothing, so no uncited AI text reaches the answer.
 - **Recall@5 is measured per page, not per section.** S-06 found the right page but
-  not the section with its stage line; a page-level number can hide that.
+  not the section with its stage line; a page-level number hid that until holdout3.
 - **A few holdout unanswerables are plainly off-topic** (cloud pricing, k9s, Argo CD).
   The brief asks for genuinely unanswerable ones; the 8 in the test set are on-topic
   (top search scores 0.6–0.99), but these later ones are easier than they should be.
