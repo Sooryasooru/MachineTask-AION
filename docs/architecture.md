@@ -27,8 +27,11 @@
    quotes; optional "gaps" (a release doesn't cover the topic); or "not answerable"
    with what's missing.
 7. **Validation.** Described below. Sentences that fail are dropped, never repaired.
-8. **G3.** No surviving sentence means a refusal, carrying the model's explanation
-   of what is missing.
+8. **Second look, then G3.** If no sentence survives, before refusing: search again
+   with the docs' terms (the rewrite) and show 5 passages per release instead of 3,
+   telling the model what the question means in the docs' terms. Only if that also
+   finds nothing supported is the answer a refusal, carrying the model's explanation of
+   what is missing. Questions that already get an answer never reach this step.
 9. **Assembly.** Code writes the answer from the surviving sentences, adds the
    `[chunk_id]` markers and builds `citations` from the same objects. A plain
    "release X doesn't cover this" gap from the model becomes a fixed, code-written

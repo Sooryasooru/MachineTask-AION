@@ -43,6 +43,7 @@ Trace = dict[str, Any]
 
 FULL_PASSAGE_CHARS = 4000  # chunks are at most ~1800 characters, so this means "untrimmed"
 RETRY_BUDGET_S = 15.0  # no retry if the first attempt already took this long
+SECOND_LOOK_PER_VERSION = 5  # passages per release on the second look (first look: 3)
 MAX_TOP_K = 10
 COUNTERPARTS_PER_VERSION = 2
 FEATURE_STATE_RE = re.compile(
@@ -154,6 +155,84 @@ class Pipeline:
         trace["retry"]["added"] = len(extra)
         return draft, kept + extra
 
+    def finish(  # pylint: disable=too-many-arguments,too-many-positional-arguments
+        self,
+        question: str,
+        draft: Draft,
+        kept: list[VerifiedSentence],
+        first_releases: set[str],
+        trace: Trace,
+    ) -> tuple[str, list[Citation]]:
+        """Answer text and citations: kept sentences, code-added stage lines, absence lines."""
+        completed = self.complete_versions(question, kept)
+        notes = stage_notes(kept + completed)
+        trace["completed"] = [c.text for c in completed + notes]
+        gaps = allowed_gaps(draft.gaps, self.retriever.versions)
+        # A release covered by the retry or by completion no longer "doesn't cover this".
+        covered = kept_releases(completed)
+        if first_releases:
+            covered |= kept_releases(kept) - first_releases
+        if covered:
+            gaps = [g for g in gaps if not any(v in g for v in covered)]
+        return assemble(kept + completed + notes, gaps)
+
+    def second_look(  # pylint: disable=too-many-arguments,too-many-positional-arguments
+        self,
+        question: str,
+        pinned: str | None,
+        result: Retrieval,
+        context: dict[str, list[Hit]],
+        trace: Trace,
+    ) -> tuple[Draft, list[VerifiedSentence], list[str]] | None:
+        """One more look before refusing a question search did find pages for.
+
+        On user-style questions most refusals had the right page but the wrong
+        sections: the model rightly said "the excerpts don't say". So before refusing,
+        search again in the docs' terms (the rewrite) and show more sections per
+        release. Only questions about to be refused get here, so no answer that
+        already passes can change. Returns None if nothing new was found.
+        """
+        rewritten = trace.get("rewritten_query") or (
+            self.rewrite(question) if self.rewrite else None
+        )
+        wider = self.retriever.retrieve(question, top_k=SECOND_LOOK_PER_VERSION, version=pinned)
+        wider = self.retriever.merge(result, wider, SECOND_LOOK_PER_VERSION)
+        if rewritten:
+            extra = self.retriever.retrieve(
+                rewritten, top_k=SECOND_LOOK_PER_VERSION, version=pinned
+            )
+            wider = self.retriever.merge(wider, extra, SECOND_LOOK_PER_VERSION)
+        second = self.build_context(wider, pinned, SECOND_LOOK_PER_VERSION)
+        if MATURITY_QUESTION_RE.search(question):
+            self.add_page_stage(second)
+        seen = {h.chunk.chunk_id for hs in context.values() for h in hs}
+        new = [h.chunk.chunk_id for hs in second.values() for h in hs]
+        trace["second_look"] = {"query": rewritten, "new_chunks": len(set(new) - seen)}
+        if set(new) <= seen:
+            return None
+        retrieved = {h.chunk.chunk_id: h.chunk for hs in second.values() for h in hs}
+        note = (
+            f"the question may use everyday words; in the documentation's terms it asks "
+            f"about: {rewritten}."
+            if rewritten
+            else ""
+        )
+        try:
+            draft, kept, verdicts = self.draft_and_check(
+                question,
+                second,
+                retrieved,
+                len(max(second.values(), key=len)),
+                settings.context_chars,
+                note,
+            )
+        except LLMError as err:
+            trace["second_look"]["llm_error"] = str(err)[:300]
+            return None
+        trace["second_look"]["verdicts"] = verdicts
+        trace["second_look"]["kept"] = len(kept)
+        return (draft, kept, new) if kept else None
+
     def search(self, question: str, k: int, pinned: str | None, trace: Trace) -> Retrieval:
         """Retrieve, rewriting the query first if search is weak (see rag/rewrite.py)."""
         result, rewritten = retrieve_with_rewrite(
@@ -167,7 +246,9 @@ class Pipeline:
         """Answer, or refuse with a reason. Never raises."""
         return self.ask_traced(raw_question, top_k, version)[0]
 
-    def build_context(self, result: Retrieval, pinned: str | None) -> dict[str, list[Hit]]:
+    def build_context(
+        self, result: Retrieval, pinned: str | None, per: int | None = None
+    ) -> dict[str, list[Hit]]:
         """Top chunks per release, plus each one's counterpart in the other release.
 
         Retrieval ranks each release on its own, so the 1.27 and 1.31 versions of the
@@ -175,7 +256,7 @@ class Pipeline:
         same page and section from the other release puts both side by side for the
         model, which is what lets it notice that they disagree.
         """
-        per = settings.context_per_version
+        per = per or settings.context_per_version
         context = {v: list(hits[:per]) for v, hits in result.by_version.items()}
         if pinned:
             return context
@@ -339,6 +420,15 @@ class Pipeline:
             draft, kept = self.retry_if_needed(question, context, retrieved, draft, kept, trace)
         timing["retry"] = ms_since(start) - timing["retrieve"] - timing["first_attempt"]
 
+        if not kept and time.perf_counter() - start < RETRY_BUDGET_S:
+            before = ms_since(start)
+            second = self.second_look(question, pinned, result, context, trace)
+            timing["second_look"] = ms_since(start) - before
+            if second is not None:
+                draft, kept, extra = second
+                ids = list(dict.fromkeys(ids + extra))
+                first_releases = set()
+
         if not kept:  # G3
             missing = draft.missing or "none of the drafted sentences survived citation checking"
             return refuse(
@@ -349,17 +439,7 @@ class Pipeline:
                 ),
                 ids,
             )
-        completed = self.complete_versions(question, kept)
-        notes = stage_notes(kept + completed)
-        trace["completed"] = [c.text for c in completed + notes]
-        gaps = allowed_gaps(draft.gaps, self.retriever.versions)
-        # A release covered by the retry or by completion no longer "doesn't cover this".
-        covered = kept_releases(completed)
-        if first_releases:
-            covered |= kept_releases(kept) - first_releases
-        if covered:
-            gaps = [g for g in gaps if not any(v in g for v in covered)]
-        answer, citations = assemble(kept + completed + notes, gaps)
+        answer, citations = self.finish(question, draft, kept, first_releases, trace)
         return done(answer, False, citations, ids)
 
 

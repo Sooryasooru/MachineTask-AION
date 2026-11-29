@@ -343,3 +343,28 @@ def test_maturity_question_gets_the_page_stage_line() -> None:
     already = {"1.31": [Hit(intro, 0.9)]}
     pipe.add_page_stage(already)
     assert len(already["1.31"]) == 1
+
+
+NOT_ANSWERABLE = json.dumps({"answerable": False, "sentences": [], "missing": "not in these"})
+
+
+def test_second_look_answers_before_refusing(index_dir: Path) -> None:
+    retriever = Retriever(index_dir, lambda q: fake_embed([q])[0], rerank)
+    seen: list[str] = []
+
+    def llm(messages: list[dict[str, str]]) -> str:
+        seen.append(messages[-1]["content"])
+        return NOT_ANSWERABLE if len(seen) == 1 else conflict_reply()
+
+    pipe = Pipeline(retriever, llm, load_known_terms(index_dir), rewrite=lambda q: "kubelet skew")
+    resp, trace = pipe.ask_traced("how far behind can the kubelet run")
+    assert not resp.refused and {c.version for c in resp.citations} == {"1.27", "1.31"}
+    assert trace["second_look"]["kept"] >= 1
+    assert "kubelet skew" in seen[-1]  # the model is told the question in the docs' terms
+
+
+def test_second_look_still_refuses_when_nothing_supports_it(index_dir: Path) -> None:
+    pipe, calls = make_sequence(index_dir, [NOT_ANSWERABLE])
+    resp, trace = pipe.ask_traced("How many minor versions may the kubelet lag?")
+    assert resp.refused and resp.citations == []
+    assert calls[0] == 2 and trace["second_look"]["kept"] == 0
