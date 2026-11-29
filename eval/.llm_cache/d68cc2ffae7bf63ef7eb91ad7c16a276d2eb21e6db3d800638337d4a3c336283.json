@@ -1,0 +1,1 @@
+{"answerable":true,"sentences":[{"text":"The Memory Manager feature is in beta (FEATURE STATE: Kubernetes v1.22 [beta]).","citations":[{"chunk_id":"v1.27:tasks/administer-cluster/memory-manager#c1","quote":"FEATURE STATE: Kubernetes v1.22 [beta]"}]}],"gaps":[],"missing":null}
