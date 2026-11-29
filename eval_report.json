@@ -55,7 +55,7 @@
       "answered_but_incomplete_rate": 0.056,
       "version_conflict_pass": "9/9",
       "citation_validity": 1.0,
-      "citations_checked": 48,
+      "citations_checked": 49,
       "marker_integrity": 1.0,
       "retrieval_recall_at_5": 1.0,
       "conflict_both_versions_at_5": 1.0,
@@ -63,10 +63,10 @@
         "retrieval": 0,
         "generation_or_gates": 2
       },
-      "p95_latency_ms": 2400,
-      "median_latency_ms": 1302,
+      "p95_latency_ms": 4818,
+      "median_latency_ms": 1211,
       "median_step_ms": {
-        "retrieve": 1300,
+        "retrieve": 1200,
         "first_attempt": 11,
         "retry": 0
       },
@@ -107,12 +107,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1036,
+          "latency_ms": 958,
           "timing_ms": {
-            "retrieve": 1025,
+            "retrieve": 946,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1036
+            "total": 958
           },
           "retry_added": null,
           "answer": "On 1.27, kubelet may be up to two minor versions older than kube-apiserver [v1.27:releases/version-skew-policy#c2]. On 1.31, kubelet may be up to three minor versions older than kube-apiserver [v1.31:releases/version-skew-policy#c2].",
@@ -146,12 +146,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1205,
+          "latency_ms": 1174,
           "timing_ms": {
-            "retrieve": 1194,
-            "first_attempt": 11,
+            "retrieve": 1164,
+            "first_attempt": 10,
             "retry": 0,
-            "total": 1205
+            "total": 1174
           },
           "retry_added": null,
           "answer": "On 1.27, swap memory management is in alpha maturity (FEATURE STATE: Kubernetes v1.22 [alpha]) [v1.27:concepts/architecture/nodes#c24]. On 1.31, swap memory management is in beta maturity (FEATURE STATE: Kubernetes v1.30 [beta] (feature gate `NodeSwap`)) [v1.31:concepts/architecture/nodes#c13].",
@@ -185,12 +185,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1038,
+          "latency_ms": 987,
           "timing_ms": {
-            "retrieve": 1027,
-            "first_attempt": 11,
+            "retrieve": 977,
+            "first_attempt": 10,
             "retry": 0,
-            "total": 1038
+            "total": 987
           },
           "retry_added": null,
           "answer": "On 1.27, the schedulingGates feature is in alpha stage [v1.27:concepts/scheduling-eviction/pod-scheduling-readiness#c1]. On 1.31, the schedulingGates feature is stable [v1.31:concepts/scheduling-eviction/pod-scheduling-readiness#c1].",
@@ -224,12 +224,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1188,
+          "latency_ms": 1127,
           "timing_ms": {
-            "retrieve": 1177,
-            "first_attempt": 11,
+            "retrieve": 1127,
+            "first_attempt": 0,
             "retry": 0,
-            "total": 1188
+            "total": 1127
           },
           "retry_added": null,
           "answer": "On 1.27, user namespaces for Pods are in alpha stage (FEATURE STATE: Kubernetes v1.25 [alpha]) [v1.27:concepts/workloads/pods/user-namespaces#c1]. On 1.31, user namespaces for Pods are in beta stage (FEATURE STATE: Kubernetes v1.30 [beta]) [v1.31:concepts/workloads/pods/user-namespaces#c1].",
@@ -263,12 +263,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1134,
+          "latency_ms": 1077,
           "timing_ms": {
-            "retrieve": 1133,
+            "retrieve": 1076,
             "first_attempt": 1,
             "retry": 0,
-            "total": 1134
+            "total": 1077
           },
           "retry_added": null,
           "answer": "On 1.27, the gRPC liveness probe feature is in beta [v1.27:tasks/configure-pod-container/configure-liveness-readiness-startup-probes#c9]. On 1.31, the gRPC liveness probe feature is stable [v1.31:tasks/configure-pod-container/configure-liveness-readiness-startup-probes#c9].",
@@ -305,12 +305,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 758,
+          "latency_ms": 739,
           "timing_ms": {
-            "retrieve": 747,
+            "retrieve": 728,
             "first_attempt": 11,
             "retry": 0,
-            "total": 758
+            "total": 739
           },
           "retry_added": null,
           "answer": "On 1.27, you can set `.spec.ordinals.start` to configure the start ordinal after enabling the `StatefulSetStartOrdinal` feature gate, and the feature is in beta [v1.27:concepts/workloads/controllers/statefulset#c7]. On 1.31, you can set `.spec.ordinals.start` to configure the start ordinal, and the feature is now stable [v1.31:concepts/workloads/controllers/statefulset#c7]. In both releases, a StatefulSet pod’s ordinal is part of its unique, stable identity that persists across rescheduling [v1.27:concepts/workloads/controllers/statefulset#c6]. In both releases, the default ordinal range starts at 0 and increments up to N‑1 [v1.27:concepts/workloads/controllers/statefulset#c6].",
@@ -362,12 +362,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1377,
+          "latency_ms": 1338,
           "timing_ms": {
-            "retrieve": 1171,
-            "first_attempt": 206,
+            "retrieve": 1137,
+            "first_attempt": 201,
             "retry": 0,
-            "total": 1377
+            "total": 1338
           },
           "retry_added": null,
           "answer": "On 1.27, the documentation recommends using KMS v2 for clusters running v1.27 or newer because it offers significantly better performance characteristics than v1 [v1.27:tasks/administer-cluster/kms-provider#c1]. On 1.31, the documentation states that KMS v1 is deprecated (since Kubernetes v1.28) and disabled by default (since Kubernetes v1.29), and recommends using KMS v2 if feasible [v1.31:tasks/administer-cluster/kms-provider#c1].",
@@ -401,12 +401,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1048,
+          "latency_ms": 936,
           "timing_ms": {
-            "retrieve": 1037,
+            "retrieve": 926,
             "first_attempt": 10,
             "retry": 0,
-            "total": 1048
+            "total": 936
           },
           "retry_added": null,
           "answer": "On 1.27, the Evented PLEG feature is in beta [v1.27:tasks/administer-cluster/switch-to-evented-pleg#c1]. On 1.31, the Evented PLEG feature is in alpha [v1.31:tasks/administer-cluster/switch-to-evented-pleg#c1].",
@@ -440,12 +440,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1497,
+          "latency_ms": 1249,
           "timing_ms": {
-            "retrieve": 1486,
-            "first_attempt": 11,
+            "retrieve": 1248,
+            "first_attempt": 1,
             "retry": 0,
-            "total": 1497
+            "total": 1249
           },
           "retry_added": null,
           "answer": "On 1.27, the Job pod failure policy feature is in beta [v1.27:concepts/workloads/controllers/job#c15]. On 1.31, the Job pod failure policy feature is stable (generally available) [v1.31:concepts/workloads/controllers/job#c18].",
@@ -476,12 +476,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1316,
+          "latency_ms": 996,
           "timing_ms": {
-            "retrieve": 1305,
-            "first_attempt": 10,
-            "retry": 1,
-            "total": 1316
+            "retrieve": 995,
+            "first_attempt": 1,
+            "retry": 0,
+            "total": 996
           },
           "retry_added": 0,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not provide any information about the maximum number of nodes a Kubernetes cluster officially supports.",
@@ -499,15 +499,15 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1564,
+          "latency_ms": 4818,
           "timing_ms": {
-            "retrieve": 1552,
-            "first_attempt": 11,
-            "retry": 1,
-            "total": 1564
+            "retrieve": 2909,
+            "first_attempt": 779,
+            "retry": 1130,
+            "total": 4818
           },
           "retry_added": 0,
-          "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not provide any information about RAM requirements or recommendations for etcd, even for a 500-node cluster.",
+          "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not specify any RAM amount or guidelines for sizing etcd memory for a 500-node cluster.",
           "citations": []
         },
         {
@@ -522,12 +522,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1302,
+          "latency_ms": 875,
           "timing_ms": {
-            "retrieve": 1300,
-            "first_attempt": 1,
-            "retry": 1,
-            "total": 1302
+            "retrieve": 864,
+            "first_attempt": 11,
+            "retry": 0,
+            "total": 875
           },
           "retry_added": 0,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not mention the release date of Kubernetes v1.31.",
@@ -545,12 +545,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1674,
+          "latency_ms": 1115,
           "timing_ms": {
-            "retrieve": 1663,
+            "retrieve": 1104,
             "first_attempt": 10,
             "retry": 1,
-            "total": 1674
+            "total": 1115
           },
           "retry_added": 0,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The provided excerpts do not mention any uptime service level agreement (SLA) for the Kubernetes API server.",
@@ -568,12 +568,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1265,
+          "latency_ms": 894,
           "timing_ms": {
-            "retrieve": 1255,
+            "retrieve": 884,
             "first_attempt": 10,
             "retry": 0,
-            "total": 1265
+            "total": 894
           },
           "retry_added": null,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The provided documentation excerpts do not mention the default CPU and memory requests for the CoreDNS deployment.",
@@ -591,15 +591,15 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 936,
+          "latency_ms": 4063,
           "timing_ms": {
-            "retrieve": 925,
-            "first_attempt": 10,
-            "retry": 1,
-            "total": 936
+            "retrieve": 2497,
+            "first_attempt": 950,
+            "retry": 616,
+            "total": 4063
           },
           "retry_added": 0,
-          "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not mention any recommended maximum number of Services per namespace.",
+          "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not mention any recommendation or limit for the number of Services per namespace.",
           "citations": []
         },
         {
@@ -614,12 +614,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1966,
+          "latency_ms": 1211,
           "timing_ms": {
-            "retrieve": 1955,
+            "retrieve": 1200,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1966
+            "total": 1211
           },
           "retry_added": 0,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not provide any information about the typical duration of a kubeadm upgrade from 1.30 to 1.31.",
@@ -637,12 +637,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 867,
+          "latency_ms": 608,
           "timing_ms": {
-            "retrieve": 856,
+            "retrieve": 597,
             "first_attempt": 10,
             "retry": 1,
-            "total": 867
+            "total": 608
           },
           "retry_added": 0,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not mention which cloud providers are certified conformant for Kubernetes 1.31.",
@@ -723,15 +723,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1747,
+          "latency_ms": 1847,
           "timing_ms": {
-            "retrieve": 1729,
-            "first_attempt": 11,
+            "retrieve": 1827,
+            "first_attempt": 12,
             "retry": 0,
-            "total": 1747
+            "total": 1847
           },
           "retry_added": null,
-          "answer": "On 1.31, an OCI image can be mounted as a volume by setting the `volumes[*].image` field in the pod spec and referencing it in `volumeMounts`, which is an alpha‑stage feature [v1.31:tasks/configure-pod-container/image-volumes#c2] [v1.31:concepts/storage/volumes#c18]. The 1.27 documentation excerpts do not cover mounting an OCI image as a volume.",
+          "answer": "On 1.31, an OCI image can be mounted as a volume by setting the `volumes[*].image` field in the pod spec and referencing it in `volumeMounts`, which is an alpha‑stage feature [v1.31:tasks/configure-pod-container/image-volumes#c2] [v1.31:concepts/storage/volumes#c18]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "tasks/configure-pod-container/image-volumes",
@@ -761,12 +761,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1688,
+          "latency_ms": 1679,
           "timing_ms": {
-            "retrieve": 1675,
-            "first_attempt": 11,
-            "retry": 2,
-            "total": 1688
+            "retrieve": 1677,
+            "first_attempt": 1,
+            "retry": 1,
+            "total": 1679
           },
           "retry_added": 0,
           "answer": "On 1.31, a VolumeAttributesClass is used when a PersistentVolume (PV) belonging to the class needs to be dynamically provisioned or modified [v1.31:concepts/storage/volume-attributes-classes#c2].",
@@ -793,15 +793,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 2400,
+          "latency_ms": 2401,
           "timing_ms": {
-            "retrieve": 1552,
+            "retrieve": 1553,
             "first_attempt": 848,
             "retry": 0,
-            "total": 2400
+            "total": 2401
           },
           "retry_added": null,
-          "answer": "On 1.31, an init container with `restartPolicy: Always` is treated as a sidecar that starts and remains running for the entire Pod lifetime [v1.31:concepts/workloads/pods/_index#c16]. The 1.27 documentation excerpts do not cover sidecar containers declared as init containers with restartPolicy Always.",
+          "answer": "On 1.31, an init container with `restartPolicy: Always` is treated as a sidecar that starts and remains running for the entire Pod lifetime [v1.31:concepts/workloads/pods/_index#c16]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "concepts/workloads/pods/_index",
@@ -825,12 +825,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1844,
+          "latency_ms": 1850,
           "timing_ms": {
-            "retrieve": 1833,
+            "retrieve": 1839,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1844
+            "total": 1850
           },
           "retry_added": null,
           "answer": "On 1.27, the default node-monitor-grace-period is 40 seconds [v1.27:concepts/architecture/nodes#c8].",
@@ -857,12 +857,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1608,
+          "latency_ms": 1582,
           "timing_ms": {
-            "retrieve": 1597,
+            "retrieve": 1571,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1608
+            "total": 1582
           },
           "retry_added": null,
           "answer": "The default terminationGracePeriodSeconds for a Pod is 30 seconds [v1.27:concepts/workloads/pods/pod-lifecycle#c22].",
@@ -889,12 +889,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1646,
+          "latency_ms": 1777,
           "timing_ms": {
-            "retrieve": 1636,
-            "first_attempt": 10,
+            "retrieve": 1766,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1646
+            "total": 1777
           },
           "retry_added": null,
           "answer": "On both releases, the default NodePort port range is 30000-32767 [v1.27:concepts/services-networking/service#c15].",
@@ -922,12 +922,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1897,
+          "latency_ms": 1839,
           "timing_ms": {
-            "retrieve": 1887,
-            "first_attempt": 10,
+            "retrieve": 1827,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1897
+            "total": 1839
           },
           "retry_added": null,
           "answer": "A ConfigMap cannot exceed 1 MiB of data [v1.27:concepts/configuration/configmap#c1] [v1.31:concepts/configuration/configmap#c1].",
@@ -960,12 +960,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1036,
+          "latency_ms": 4750,
           "timing_ms": {
-            "retrieve": 1025,
-            "first_attempt": 10,
-            "retry": 1,
-            "total": 1036
+            "retrieve": 2494,
+            "first_attempt": 955,
+            "retry": 1301,
+            "total": 4750
           },
           "retry_added": 1,
           "answer": "Individual Secrets are limited to 1MiB in size [v1.27:concepts/configuration/secret#c18].",
@@ -989,24 +989,31 @@
           "gold_retrieved": true,
           "both_versions_retrieved": null,
           "citations_valid": [
+            true,
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1261,
+          "latency_ms": 15560,
           "timing_ms": {
-            "retrieve": 1251,
-            "first_attempt": 10,
+            "retrieve": 3921,
+            "first_attempt": 11639,
             "retry": 0,
-            "total": 1261
+            "total": 15560
           },
           "retry_added": null,
-          "answer": "Label values must be 63 characters or less [v1.27:concepts/overview/working-with-objects/labels#c3].",
+          "answer": "Label values must be 63 characters or less [v1.27:concepts/overview/working-with-objects/labels#c3] [v1.31:concepts/overview/working-with-objects/labels#c3].",
           "citations": [
             {
               "doc_id": "concepts/overview/working-with-objects/labels",
               "chunk_id": "v1.27:concepts/overview/working-with-objects/labels#c3",
               "version": "1.27",
-              "quote": "* must be 63 characters or less (can be empty),"
+              "quote": "must be 63 characters or less"
+            },
+            {
+              "doc_id": "concepts/overview/working-with-objects/labels",
+              "chunk_id": "v1.31:concepts/overview/working-with-objects/labels#c3",
+              "version": "1.31",
+              "quote": "must be 63 characters or less"
             }
           ]
         },
@@ -1024,12 +1031,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1502,
+          "latency_ms": 1249,
           "timing_ms": {
-            "retrieve": 1399,
-            "first_attempt": 103,
+            "retrieve": 1163,
+            "first_attempt": 86,
             "retry": 0,
-            "total": 1502
+            "total": 1249
           },
           "retry_added": null,
           "answer": "Node heartbeat Lease objects are stored in the `kube-node-lease` namespace [v1.27:concepts/overview/working-with-objects/namespaces#c3].",
@@ -1057,12 +1064,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1269,
+          "latency_ms": 979,
           "timing_ms": {
-            "retrieve": 1258,
+            "retrieve": 968,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1269
+            "total": 979
           },
           "retry_added": null,
           "answer": "On 1.27, when scaling down a ReplicaSet, if the `controller.kubernetes.io/pod-deletion-cost` annotation is set, the pod with the lower value is chosen first for deletion [v1.27:concepts/workloads/controllers/replicaset#c13]. On 1.31, when scaling down a ReplicaSet, if the `controller.kubernetes.io/pod-deletion-cost` annotation is set, the pod with the lower value is chosen first for deletion [v1.31:concepts/workloads/controllers/replicaset#c13].",
@@ -1096,12 +1103,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1360,
+          "latency_ms": 1134,
           "timing_ms": {
-            "retrieve": 1348,
-            "first_attempt": 11,
+            "retrieve": 1122,
+            "first_attempt": 12,
             "retry": 0,
-            "total": 1360
+            "total": 1134
           },
           "retry_added": null,
           "answer": "On 1.27, finished Jobs can be cleaned up automatically by specifying the `.spec.ttlSecondsAfterFinished` field, which the TTL-after-finished controller uses to delete the Job after the TTL expires [v1.27:concepts/workloads/controllers/ttlafterfinished#c2]. On 1.31, finished Jobs can be cleaned up automatically by specifying the `.spec.ttlSecondsAfterFinished` field, which the TTL-after-finished controller uses to delete the Job after the TTL expires [v1.31:concepts/workloads/controllers/ttlafterfinished#c2].",
@@ -1136,12 +1143,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1718,
+          "latency_ms": 2094,
           "timing_ms": {
-            "retrieve": 1232,
-            "first_attempt": 486,
+            "retrieve": 1481,
+            "first_attempt": 613,
             "retry": 0,
-            "total": 1718
+            "total": 2094
           },
           "retry_added": null,
           "answer": "To safely drain a node, configure a PodDisruptionBudget (optionally setting `AlwaysAllow` Unhealthy Pod Eviction Policy), then run `kubectl drain` (which respects the budget and ignores certain system pods), and if DaemonSet pods exist, include `--ignore-daemonsets`; after the command succeeds, power down or delete the node and later run `kubectl uncordon` to resume scheduling [v1.27:tasks/administer-cluster/safely-drain-node#c2] [v1.27:tasks/administer-cluster/safely-drain-node#c3] [v1.27:tasks/administer-cluster/safely-drain-node#c4].",
@@ -1181,12 +1188,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1193,
+          "latency_ms": 1351,
           "timing_ms": {
-            "retrieve": 1183,
-            "first_attempt": 10,
+            "retrieve": 1340,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1193
+            "total": 1351
           },
           "retry_added": null,
           "answer": "On 1.27, you can create a Secret directly with kubectl using a command such as `kubectl create secret generic test-secret --from-literal='username=my-app' --from-literal='password=39528$vdg7Jb'` [v1.27:tasks/inject-data-application/distribute-credentials-secure#c3]. On 1.31, you can also create a Secret directly with kubectl using a similar command, for example `kubectl create secret generic test-secret --from-literal='username=my-app' --from-literal='password=39528$vdg7Jb'` [v1.31:tasks/inject-data-application/distribute-credentials-secure#c3].",
@@ -1222,12 +1229,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 2468,
+          "latency_ms": 2481,
           "timing_ms": {
-            "retrieve": 1745,
-            "first_attempt": 723,
+            "retrieve": 1738,
+            "first_attempt": 743,
             "retry": 0,
-            "total": 2468
+            "total": 2481
           },
           "retry_added": null,
           "answer": "On 1.27, you enable encryption at rest for Secrets by creating an EncryptionConfiguration that includes a provider such as aescbc and then restarting the kube‑apiserver [v1.27:tasks/administer-cluster/encrypt-data#c1] [v1.27:tasks/administer-cluster/encrypt-data#c17]. On 1.31, you enable encryption at rest for Secrets by adding a non‑identity provider (e.g., aescbc) to the EncryptionConfiguration file and restarting the kube‑apiserver [v1.31:tasks/administer-cluster/encrypt-data#c1] [v1.31:tasks/administer-cluster/encrypt-data#c23].",
@@ -1273,12 +1280,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1716,
+          "latency_ms": 1787,
           "timing_ms": {
-            "retrieve": 1705,
-            "first_attempt": 11,
+            "retrieve": 1786,
+            "first_attempt": 1,
             "retry": 0,
-            "total": 1716
+            "total": 1787
           },
           "retry_added": null,
           "answer": "Add a label (e.g., `ssd=true`) to the target node and set the Pod’s `nodeSelector` to match that label so the scheduler places the Pod on that node [v1.27:tasks/manage-daemon/pods-some-nodes#c2].",
@@ -1349,10 +1356,10 @@
         "retrieval": 0,
         "generation_or_gates": 1
       },
-      "p95_latency_ms": 1798,
-      "median_latency_ms": 1483,
+      "p95_latency_ms": 3897,
+      "median_latency_ms": 1527,
       "median_step_ms": {
-        "retrieve": 1472,
+        "retrieve": 1516,
         "first_attempt": 11,
         "retry": 0
       },
@@ -1384,12 +1391,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1798,
+          "latency_ms": 1808,
           "timing_ms": {
-            "retrieve": 1787,
+            "retrieve": 1797,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1798
+            "total": 1808
           },
           "retry_added": null,
           "answer": "On 1.27, the node log query feature is in alpha stage [v1.27:concepts/cluster-administration/system-logs#c10]. On 1.31, the node log query feature is in beta stage [v1.31:concepts/cluster-administration/system-logs#c10].",
@@ -1423,12 +1430,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1394,
+          "latency_ms": 1346,
           "timing_ms": {
-            "retrieve": 1383,
+            "retrieve": 1335,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1394
+            "total": 1346
           },
           "retry_added": null,
           "answer": "On 1.27, the API Priority and Fairness feature is in beta (FEATURE STATE: Kubernetes v1.20 [beta]) [v1.27:concepts/cluster-administration/flow-control#c1]. On 1.31, the API Priority and Fairness feature is stable (FEATURE STATE: Kubernetes v1.29 [stable]) [v1.31:concepts/cluster-administration/flow-control#c1].",
@@ -1459,12 +1466,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1784,
+          "latency_ms": 1749,
           "timing_ms": {
-            "retrieve": 1773,
-            "first_attempt": 10,
-            "retry": 1,
-            "total": 1784
+            "retrieve": 1738,
+            "first_attempt": 11,
+            "retry": 0,
+            "total": 1749
           },
           "retry_added": 0,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The provided excerpts do not mention the --max-pods flag or its default value.",
@@ -1482,9 +1489,9 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1670,
+          "latency_ms": 3897,
           "timing_ms": {
-            "total": 1670
+            "total": 3897
           },
           "retry_added": null,
           "answer": "Nothing in the 1.27 or 1.31 documentation I indexed is relevant to this question, so I can't answer it from the docs.",
@@ -1525,15 +1532,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1483,
+          "latency_ms": 1477,
           "timing_ms": {
-            "retrieve": 1472,
+            "retrieve": 1466,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1483
+            "total": 1477
           },
           "retry_added": null,
-          "answer": "On 1.31, coordinated leader election allows control plane components to deterministically select a leader, which helps satisfy version skew constraints during cluster upgrades [v1.31:concepts/cluster-administration/coordinated-leader-election#c1]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.31 [alpha] (feature gate `CoordinatedLeaderElection`) [v1.31:concepts/cluster-administration/coordinated-leader-election#c1]. The 1.27 documentation excerpts do not cover coordinated leader election.",
+          "answer": "On 1.31, coordinated leader election allows control plane components to deterministically select a leader, which helps satisfy version skew constraints during cluster upgrades [v1.31:concepts/cluster-administration/coordinated-leader-election#c1]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.31 [alpha] (feature gate `CoordinatedLeaderElection`) [v1.31:concepts/cluster-administration/coordinated-leader-election#c1]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "concepts/cluster-administration/coordinated-leader-election",
@@ -1563,12 +1570,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1701,
+          "latency_ms": 1527,
           "timing_ms": {
-            "retrieve": 1690,
+            "retrieve": 1516,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1701
+            "total": 1527
           },
           "retry_added": null,
           "answer": "The default restartPolicy for a Pod is Always [v1.27:concepts/workloads/pods/pod-lifecycle#c9].",
@@ -1596,12 +1603,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1478,
+          "latency_ms": 1460,
           "timing_ms": {
-            "retrieve": 1467,
+            "retrieve": 1449,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1478
+            "total": 1460
           },
           "retry_added": null,
           "answer": "On 1.27, Kubernetes starts with four initial namespaces: default, kube-node-lease, kube-public, and kube-system [v1.27:concepts/overview/working-with-objects/namespaces#c3]. On 1.31, Kubernetes starts with four initial namespaces: default, kube-node-lease, kube-public, and kube-system [v1.31:concepts/overview/working-with-objects/namespaces#c3].",
@@ -1634,12 +1641,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1592,
+          "latency_ms": 1735,
           "timing_ms": {
-            "retrieve": 1581,
-            "first_attempt": 11,
+            "retrieve": 1725,
+            "first_attempt": 10,
             "retry": 0,
-            "total": 1592
+            "total": 1735
           },
           "retry_added": null,
           "answer": "The name segment of an annotation key must be 63 characters or less [v1.27:concepts/overview/working-with-objects/annotations#c4].",
@@ -1667,12 +1674,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1440,
+          "latency_ms": 1766,
           "timing_ms": {
-            "retrieve": 1430,
-            "first_attempt": 10,
+            "retrieve": 1754,
+            "first_attempt": 12,
             "retry": 0,
-            "total": 1440
+            "total": 1766
           },
           "retry_added": null,
           "answer": "On 1.27, you expose ConfigMap data as environment variables by defining an env entry that references a key in the ConfigMap, e.g., assigning the `special.how` value to the `SPECIAL_LEVEL_KEY` variable [v1.27:tasks/configure-pod-container/configure-pod-configmap#c12]. On 1.31, you expose ConfigMap data as environment variables by defining an env entry that references a key in the ConfigMap, e.g., assigning the `special.how` value to the `SPECIAL_LEVEL_KEY` variable [v1.31:tasks/configure-pod-container/configure-pod-configmap#c12].",
@@ -1733,10 +1740,10 @@
         "retrieval": 0,
         "generation_or_gates": 0
       },
-      "p95_latency_ms": 1782,
-      "median_latency_ms": 1362,
+      "p95_latency_ms": 4311,
+      "median_latency_ms": 1514,
       "median_step_ms": {
-        "retrieve": 1432,
+        "retrieve": 1665,
         "first_attempt": 11,
         "retry": 0
       },
@@ -1758,12 +1765,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1329,
+          "latency_ms": 1676,
           "timing_ms": {
-            "retrieve": 1319,
-            "first_attempt": 10,
+            "retrieve": 1665,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1329
+            "total": 1676
           },
           "retry_added": null,
           "answer": "On 1.27, the feature state of contextual logging is alpha (Kubernetes v1.24) [v1.27:concepts/cluster-administration/system-logs#c6]. On 1.31, the feature state of contextual logging is beta (Kubernetes v1.30) [v1.31:concepts/cluster-administration/system-logs#c6].",
@@ -1799,12 +1806,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1517,
+          "latency_ms": 1819,
           "timing_ms": {
-            "retrieve": 1506,
+            "retrieve": 1808,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1517
+            "total": 1819
           },
           "retry_added": null,
           "answer": "On 1.27, you can scale Indexed Jobs up or down by mutating both `.spec.parallelism` and `.spec.completions` together such that `.spec.parallelism == .spec.completions` [v1.27:concepts/workloads/controllers/job#c33]. On 1.27, the ElasticIndexedJob feature is in beta [v1.27:concepts/workloads/controllers/job#c33]. On 1.31, you can scale Indexed Jobs up or down by mutating both `.spec.parallelism` and `.spec.completions` together such that `.spec.parallelism == .spec.completions` [v1.31:concepts/workloads/controllers/job#c41]. On 1.31, the ElasticIndexedJob feature is stable [v1.31:concepts/workloads/controllers/job#c41].",
@@ -1850,12 +1857,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1218,
+          "latency_ms": 1480,
           "timing_ms": {
-            "retrieve": 1207,
+            "retrieve": 1469,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1218
+            "total": 1480
           },
           "retry_added": null,
           "answer": "On 1.27, container resource metrics are in beta [v1.27:tasks/run-application/horizontal-pod-autoscale#c11]. On 1.31, container resource metrics are stable [v1.31:tasks/run-application/horizontal-pod-autoscale#c11].",
@@ -1889,12 +1896,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1738,
+          "latency_ms": 2046,
           "timing_ms": {
-            "retrieve": 1501,
-            "first_attempt": 237,
+            "retrieve": 1742,
+            "first_attempt": 303,
             "retry": 0,
-            "total": 1738
+            "total": 2046
           },
           "retry_added": null,
           "answer": "On 1.27, the ReadWriteOncePod access mode is in beta [v1.27:concepts/storage/persistent-volumes#c20]. On 1.31, the ReadWriteOncePod access mode is stable [v1.31:concepts/storage/persistent-volumes#c21].",
@@ -1928,12 +1935,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1362,
+          "latency_ms": 1514,
           "timing_ms": {
-            "retrieve": 1352,
+            "retrieve": 1503,
             "first_attempt": 10,
             "retry": 0,
-            "total": 1362
+            "total": 1514
           },
           "retry_added": null,
           "answer": "On 1.31, the PodReadyToStartContainers condition is in beta, as indicated by the feature state line [v1.31:concepts/workloads/pods/pod-lifecycle#c17]. On 1.27, the same section states FEATURE STATE: Kubernetes v1.25 [alpha] [v1.27:concepts/workloads/pods/pod-lifecycle#c13].",
@@ -1967,12 +1974,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1443,
+          "latency_ms": 1510,
           "timing_ms": {
-            "retrieve": 1432,
+            "retrieve": 1499,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1443
+            "total": 1510
           },
           "retry_added": null,
           "answer": "On 1.27, Pod disruption conditions are in beta as indicated by “FEATURE STATE: Kubernetes v1.26 [beta]” [v1.27:concepts/workloads/pods/disruptions#c9]. On 1.31, Pod disruption conditions are stable as indicated by “FEATURE STATE: Kubernetes v1.31 [stable]” [v1.31:concepts/workloads/pods/disruptions#c9].",
@@ -2003,12 +2010,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1479,
+          "latency_ms": 1444,
           "timing_ms": {
-            "retrieve": 1468,
-            "first_attempt": 11,
+            "retrieve": 1434,
+            "first_attempt": 10,
             "retry": 0,
-            "total": 1479
+            "total": 1444
           },
           "retry_added": null,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not mention any limit on the number of Pods per namespace.",
@@ -2026,15 +2033,15 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1219,
+          "latency_ms": 4311,
           "timing_ms": {
-            "retrieve": 1208,
-            "first_attempt": 11,
-            "retry": 0,
-            "total": 1219
+            "retrieve": 2850,
+            "first_attempt": 847,
+            "retry": 614,
+            "total": 4311
           },
           "retry_added": 0,
-          "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not state how many control plane nodes are recommended for a 2,000-node cluster.",
+          "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not provide any recommendation or guidance on the number of control plane nodes for a 2,000-node cluster.",
           "citations": []
         },
         {
@@ -2071,15 +2078,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1782,
+          "latency_ms": 1771,
           "timing_ms": {
-            "retrieve": 1781,
-            "first_attempt": 1,
+            "retrieve": 1760,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1782
+            "total": 1771
           },
           "retry_added": null,
-          "answer": "On 1.31, you add a new ServiceCIDR object with the desired CIDR (e.g., 10.96.0.0/24) to extend the Service IP range [v1.31:tasks/network/extend-service-ip-ranges#c3]. The 1.27 documentation excerpts do not cover this.",
+          "answer": "On 1.31, you add a new ServiceCIDR object with the desired CIDR (e.g., 10.96.0.0/24) to extend the Service IP range [v1.31:tasks/network/extend-service-ip-ranges#c3]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "tasks/network/extend-service-ip-ranges",
@@ -2136,10 +2143,10 @@
         "retrieval": 0,
         "generation_or_gates": 1
       },
-      "p95_latency_ms": 2068,
-      "median_latency_ms": 1661,
+      "p95_latency_ms": 2345,
+      "median_latency_ms": 1746,
       "median_step_ms": {
-        "retrieve": 1690,
+        "retrieve": 1709,
         "first_attempt": 11,
         "retry": 0
       },
@@ -2171,12 +2178,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1759,
+          "latency_ms": 1758,
           "timing_ms": {
-            "retrieve": 1707,
-            "first_attempt": 51,
+            "retrieve": 1709,
+            "first_attempt": 48,
             "retry": 1,
-            "total": 1759
+            "total": 1758
           },
           "retry_added": 1,
           "answer": "On 1.31, the Unhealthy Pod Eviction Policy feature is stable [v1.31:tasks/run-application/configure-pdb#c10]. On 1.27, the Unhealthy Pod Eviction Policy feature is in beta [v1.27:tasks/run-application/configure-pdb#c9].",
@@ -2210,12 +2217,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1352,
+          "latency_ms": 1295,
           "timing_ms": {
-            "retrieve": 1342,
-            "first_attempt": 10,
+            "retrieve": 1283,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1352
+            "total": 1295
           },
           "retry_added": null,
           "answer": "On 1.27, aggregated discovery is in beta [v1.27:concepts/overview/kubernetes-api#c6]. On 1.31, aggregated discovery is stable [v1.31:concepts/overview/kubernetes-api#c4].",
@@ -2249,12 +2256,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1944,
+          "latency_ms": 1816,
           "timing_ms": {
-            "retrieve": 1933,
+            "retrieve": 1804,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1944
+            "total": 1816
           },
           "retry_added": null,
           "answer": "On 1.27, the PersistentVolume deletion protection finalizer is in alpha stage (FEATURE STATE: Kubernetes v1.23 [alpha]) [v1.27:concepts/storage/persistent-volumes#c9]. On 1.31, the PersistentVolume deletion protection finalizer is in beta stage (FEATURE STATE: Kubernetes v1.31 [beta] (feature gate `HonorPVReclaimPolicy`)) [v1.31:concepts/storage/persistent-volumes#c10].",
@@ -2288,12 +2295,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1826,
+          "latency_ms": 1824,
           "timing_ms": {
-            "retrieve": 1815,
+            "retrieve": 1813,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1826
+            "total": 1824
           },
           "retry_added": null,
           "answer": "On 1.27, the DNS search domain list limits are marked as beta [v1.27:concepts/services-networking/dns-pod-service#c13]. On 1.31, the DNS search domain list limits are marked as stable [v1.31:concepts/services-networking/dns-pod-service#c13].",
@@ -2327,12 +2334,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1724,
+          "latency_ms": 1712,
           "timing_ms": {
-            "retrieve": 1713,
-            "first_attempt": 11,
+            "retrieve": 1700,
+            "first_attempt": 12,
             "retry": 0,
-            "total": 1724
+            "total": 1712
           },
           "retry_added": null,
           "answer": "On 1.27, filesystem project quota monitoring is in alpha maturity [v1.27:concepts/configuration/manage-resources-containers#c18]. On 1.31, filesystem project quota monitoring is in beta maturity [v1.31:concepts/configuration/manage-resources-containers#c20].",
@@ -2365,12 +2372,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1508,
+          "latency_ms": 1510,
           "timing_ms": {
-            "retrieve": 1497,
-            "first_attempt": 10,
+            "retrieve": 1499,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1508
+            "total": 1510
           },
           "retry_added": null,
           "answer": "On 1.27, kubelet tracing is in beta [v1.27:concepts/cluster-administration/system-traces#c4].",
@@ -2398,15 +2405,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1822,
+          "latency_ms": 1865,
           "timing_ms": {
-            "retrieve": 1803,
-            "first_attempt": 11,
+            "retrieve": 1846,
+            "first_attempt": 12,
             "retry": 0,
-            "total": 1822
+            "total": 1865
           },
           "retry_added": null,
-          "answer": "On 1.31, validation ratcheting allows the API server to accept updates to resources that become invalid after the update, as long as the parts that failed validation were not changed by the update operation [v1.31:tasks/extend-kubernetes/custom-resources/custom-resource-definitions#c16]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.30 [beta] (feature gate `CRDValidationRatcheting`) [v1.31:tasks/extend-kubernetes/custom-resources/custom-resource-definitions#c16]. The 1.27 documentation excerpts do not cover this.",
+          "answer": "On 1.31, validation ratcheting allows the API server to accept updates to resources that become invalid after the update, as long as the parts that failed validation were not changed by the update operation [v1.31:tasks/extend-kubernetes/custom-resources/custom-resource-definitions#c16]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.30 [beta] (feature gate `CRDValidationRatcheting`) [v1.31:tasks/extend-kubernetes/custom-resources/custom-resource-definitions#c16]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "tasks/extend-kubernetes/custom-resources/custom-resource-definitions",
@@ -2438,12 +2445,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 2068,
+          "latency_ms": 2138,
           "timing_ms": {
-            "retrieve": 1770,
-            "first_attempt": 298,
+            "retrieve": 1837,
+            "first_attempt": 301,
             "retry": 0,
-            "total": 2068
+            "total": 2138
           },
           "retry_added": null,
           "answer": "On 1.27, `matchLabelKeys` is described only for topology spread constraints and not for pod affinity rules [v1.27:concepts/scheduling-eviction/topology-spread-constraints#c6]. On 1.31, an optional `matchLabelKeys` field is available for Pod affinity or anti‑affinity rules [v1.31:concepts/scheduling-eviction/assign-pod-node#c13]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.31 [beta] (feature gate `MatchLabelKeysInPodAffinity`) [v1.31:concepts/scheduling-eviction/assign-pod-node#c13].",
@@ -2483,15 +2490,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 2241,
+          "latency_ms": 2345,
           "timing_ms": {
-            "retrieve": 1783,
-            "first_attempt": 457,
+            "retrieve": 1802,
+            "first_attempt": 542,
             "retry": 0,
-            "total": 2241
+            "total": 2345
           },
           "retry_added": null,
-          "answer": "On 1.31, you control supplemental groups by setting the `.spec.securityContext.supplementalGroupsPolicy` field, which can be `Merge` (the default) or `Strict` [v1.31:tasks/configure-pod-container/security-context#c5]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.31 [alpha] (feature gate `SupplementalGroupsPolicy`) [v1.31:tasks/configure-pod-container/security-context#c5]. The 1.27 documentation excerpts do not cover this.",
+          "answer": "On 1.31, you control supplemental groups by setting the `.spec.securityContext.supplementalGroupsPolicy` field, which can be `Merge` (the default) or `Strict` [v1.31:tasks/configure-pod-container/security-context#c5]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.31 [alpha] (feature gate `SupplementalGroupsPolicy`) [v1.31:tasks/configure-pod-container/security-context#c5]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "tasks/configure-pod-container/security-context",
@@ -2522,12 +2529,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1381,
+          "latency_ms": 1717,
           "timing_ms": {
-            "retrieve": 1370,
+            "retrieve": 1706,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1381
+            "total": 1717
           },
           "retry_added": null,
           "answer": "On 1.27, the default number of old ReplicaSets retained for rollback is 10 [v1.27:concepts/workloads/controllers/deployment#c43]. On 1.31, the default number of old ReplicaSets retained for rollback is 10 [v1.31:concepts/workloads/controllers/deployment#c44].",
@@ -2560,12 +2567,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1507,
+          "latency_ms": 1937,
           "timing_ms": {
-            "retrieve": 1247,
-            "first_attempt": 140,
-            "retry": 120,
-            "total": 1507
+            "retrieve": 1576,
+            "first_attempt": 197,
+            "retry": 164,
+            "total": 1937
           },
           "retry_added": 0,
           "answer": "On 1.31, the back‑off limit is set by default to 6 [v1.31:concepts/workloads/controllers/job#c15].",
@@ -2593,12 +2600,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1258,
+          "latency_ms": 1513,
           "timing_ms": {
-            "retrieve": 1247,
+            "retrieve": 1502,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1258
+            "total": 1513
           },
           "retry_added": null,
           "answer": "On 1.27, the projected service account token defaults to 1 hour and must be at least 10 minutes (600 seconds) [v1.27:concepts/storage/projected-volumes#c3]. On 1.31, the projected service account token defaults to 1 hour and must be at least 10 minutes (600 seconds) [v1.31:concepts/storage/projected-volumes#c3].",
@@ -2634,12 +2641,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1214,
+          "latency_ms": 1449,
           "timing_ms": {
-            "retrieve": 1203,
-            "first_attempt": 10,
+            "retrieve": 1437,
+            "first_attempt": 11,
             "retry": 1,
-            "total": 1214
+            "total": 1449
           },
           "retry_added": 2,
           "answer": "On 1.27, the default maxSurge and maxUnavailable are both 25% [v1.27:concepts/workloads/controllers/deployment#c40] [v1.27:concepts/workloads/controllers/deployment#c39]. On 1.31, the default maxSurge and maxUnavailable are both 25% [v1.31:concepts/workloads/controllers/deployment#c40] [v1.31:concepts/workloads/controllers/deployment#c39].",
@@ -2685,12 +2692,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1661,
+          "latency_ms": 1803,
           "timing_ms": {
-            "retrieve": 1649,
-            "first_attempt": 12,
+            "retrieve": 1792,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1661
+            "total": 1803
           },
           "retry_added": null,
           "answer": "On 1.27, the default hard eviction threshold for memory is `memory.available<100Mi` [v1.27:concepts/scheduling-eviction/node-pressure-eviction#c6]. On 1.31, the default hard eviction threshold for memory on Linux nodes is `memory.available<100Mi` [v1.31:concepts/scheduling-eviction/node-pressure-eviction#c10].",
@@ -2724,12 +2731,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1702,
+          "latency_ms": 1781,
           "timing_ms": {
-            "retrieve": 1690,
+            "retrieve": 1770,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1702
+            "total": 1781
           },
           "retry_added": null,
           "answer": "On 1.27, Kubernetes does not limit the DNS Config until the length of the search domain list exceeds 32 [v1.27:concepts/services-networking/dns-pod-service#c13]. On 1.31, Kubernetes does not limit the DNS Config until the length of the search domain list exceeds 32 [v1.31:concepts/services-networking/dns-pod-service#c13].",
@@ -2760,12 +2767,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1762,
+          "latency_ms": 1746,
           "timing_ms": {
-            "retrieve": 1751,
-            "first_attempt": 10,
-            "retry": 1,
-            "total": 1762
+            "retrieve": 1735,
+            "first_attempt": 11,
+            "retry": 0,
+            "total": 1746
           },
           "retry_added": 0,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The provided excerpts cover releases 1.27 and 1.31 and do not mention the default maxSurge value for Deployments in Kubernetes 1.35.",
@@ -2783,9 +2790,9 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1701,
+          "latency_ms": 3916,
           "timing_ms": {
-            "total": 1701
+            "total": 3916
           },
           "retry_added": null,
           "answer": "Nothing in the 1.27 or 1.31 documentation I indexed is relevant to this question, so I can't answer it from the docs.",
@@ -2803,12 +2810,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1626,
+          "latency_ms": 1613,
           "timing_ms": {
-            "retrieve": 1615,
-            "first_attempt": 10,
-            "retry": 1,
-            "total": 1626
+            "retrieve": 1602,
+            "first_attempt": 11,
+            "retry": 0,
+            "total": 1613
           },
           "retry_added": 0,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The provided excerpts do not mention who led the Kubernetes v1.31 release team.",
@@ -2901,10 +2908,10 @@
         "retrieval": 0,
         "generation_or_gates": 2
       },
-      "p95_latency_ms": 2104,
-      "median_latency_ms": 1663,
+      "p95_latency_ms": 3363,
+      "median_latency_ms": 1707,
       "median_step_ms": {
-        "retrieve": 1648,
+        "retrieve": 1666,
         "first_attempt": 11,
         "retry": 0
       },
@@ -2945,12 +2952,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1552,
+          "latency_ms": 1558,
           "timing_ms": {
-            "retrieve": 1541,
+            "retrieve": 1547,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1552
+            "total": 1558
           },
           "retry_added": null,
           "answer": "On 1.27, monitoring device plugin resources through the kubelet's pod resources API is in beta (FEATURE STATE: Kubernetes v1.15 [beta]) [v1.27:concepts/extend-kubernetes/compute-storage-net/device-plugins#c10]. On 1.31, monitoring device plugin resources through the kubelet's pod resources API is stable (FEATURE STATE: Kubernetes v1.28 [stable]) [v1.31:concepts/extend-kubernetes/compute-storage-net/device-plugins#c12].",
@@ -2984,12 +2991,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1569,
+          "latency_ms": 1576,
           "timing_ms": {
-            "retrieve": 1558,
+            "retrieve": 1565,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1569
+            "total": 1576
           },
           "retry_added": null,
           "answer": "On 1.27, the GetAllocatableResources gRPC endpoint is in beta [v1.27:concepts/extend-kubernetes/compute-storage-net/device-plugins#c14]. On 1.31, the GetAllocatableResources gRPC endpoint is stable [v1.31:concepts/extend-kubernetes/compute-storage-net/device-plugins#c16].",
@@ -3023,12 +3030,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1734,
+          "latency_ms": 1725,
           "timing_ms": {
-            "retrieve": 1733,
+            "retrieve": 1724,
             "first_attempt": 1,
             "retry": 0,
-            "total": 1734
+            "total": 1725
           },
           "retry_added": null,
           "answer": "On 1.27, user namespaces for Pods are in alpha stage (FEATURE STATE: Kubernetes v1.25 [alpha]) [v1.27:concepts/workloads/pods/user-namespaces#c1]. On 1.31, user namespaces for Pods are in beta stage (FEATURE STATE: Kubernetes v1.30 [beta]) [v1.31:concepts/workloads/pods/user-namespaces#c1].",
@@ -3062,15 +3069,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1663,
+          "latency_ms": 1709,
           "timing_ms": {
-            "retrieve": 1648,
+            "retrieve": 1695,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1663
+            "total": 1709
           },
           "retry_added": null,
-          "answer": "On 1.31, enabling the RuntimeClassInImageCriApi feature gate makes the kubelet reference container images by a tuple of (image name, runtime handler) instead of just the image name or digest, allowing image pulls to be performed based on the pod’s RuntimeClass [v1.31:concepts/containers/images#c9]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.29 [alpha] (feature gate `RuntimeClassInImageCriApi`) [v1.31:concepts/containers/images#c9]. The 1.27 documentation excerpts do not cover this.",
+          "answer": "On 1.31, enabling the RuntimeClassInImageCriApi feature gate makes the kubelet reference container images by a tuple of (image name, runtime handler) instead of just the image name or digest, allowing image pulls to be performed based on the pod’s RuntimeClass [v1.31:concepts/containers/images#c9]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.29 [alpha] (feature gate `RuntimeClassInImageCriApi`) [v1.31:concepts/containers/images#c9]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "concepts/containers/images",
@@ -3100,12 +3107,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1777,
+          "latency_ms": 1755,
           "timing_ms": {
-            "retrieve": 1774,
-            "first_attempt": 2,
+            "retrieve": 1743,
+            "first_attempt": 11,
             "retry": 1,
-            "total": 1777
+            "total": 1755
           },
           "retry_added": 0,
           "answer": "On 1.31, selectable fields are added by listing them in the CustomResourceDefinition’s `spec.versions[*].selectableFields` field, which is enabled by default via the `CustomResourceFieldSelectors` feature gate [v1.31:concepts/extend-kubernetes/api-extension/custom-resources#c17].",
@@ -3133,15 +3140,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 2104,
+          "latency_ms": 2057,
           "timing_ms": {
-            "retrieve": 1695,
-            "first_attempt": 409,
+            "retrieve": 1666,
+            "first_attempt": 390,
             "retry": 0,
-            "total": 2104
+            "total": 2057
           },
           "retry_added": null,
-          "answer": "On 1.31, the kubelet can read extra configuration files from a drop‑in directory, but by default it does not look for drop‑in files unless a path is specified [v1.31:tasks/administer-cluster/kubelet-config-file#c4]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.30 [beta] [v1.31:tasks/administer-cluster/kubelet-config-file#c4]. The 1.27 documentation excerpts do not cover this.",
+          "answer": "On 1.31, the kubelet can read extra configuration files from a drop‑in directory, but by default it does not look for drop‑in files unless a path is specified [v1.31:tasks/administer-cluster/kubelet-config-file#c4]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.30 [beta] [v1.31:tasks/administer-cluster/kubelet-config-file#c4]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "tasks/administer-cluster/kubelet-config-file",
@@ -3172,15 +3179,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1838,
+          "latency_ms": 1933,
           "timing_ms": {
-            "retrieve": 1687,
-            "first_attempt": 151,
+            "retrieve": 1785,
+            "first_attempt": 148,
             "retry": 0,
-            "total": 1838
+            "total": 1933
           },
           "retry_added": null,
-          "answer": "On 1.31, you must first ensure the `StorageVersionMigrator` and `InformerResourceVersion` feature gates are enabled and the storage version migration REST API is turned on by setting runtime config `storagemigration.k8s.io/v1alpha1` to `true` for the API server [v1.31:tasks/manage-kubernetes-objects/storage-version-migration#c2]. After enabling the feature, you migrate stored objects by running the Storage Version Migrator, which updates objects to the new storage version and then you can remove the old version from the CRD's `status.storedVersions` field [v1.31:tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning#c34]. The 1.27 documentation excerpts do not cover StorageVersionMigration.",
+          "answer": "On 1.31, you must first ensure the `StorageVersionMigrator` and `InformerResourceVersion` feature gates are enabled and the storage version migration REST API is turned on by setting runtime config `storagemigration.k8s.io/v1alpha1` to `true` for the API server [v1.31:tasks/manage-kubernetes-objects/storage-version-migration#c2]. After enabling the feature, you migrate stored objects by running the Storage Version Migrator, which updates objects to the new storage version and then you can remove the old version from the CRD's `status.storedVersions` field [v1.31:tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning#c34]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "tasks/manage-kubernetes-objects/storage-version-migration",
@@ -3211,12 +3218,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1467,
+          "latency_ms": 1434,
           "timing_ms": {
-            "retrieve": 1456,
+            "retrieve": 1423,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1467
+            "total": 1434
           },
           "retry_added": null,
           "answer": "On 1.27, Kubernetes ships with two PriorityClasses: `system-cluster-critical` and `system-node-critical` [v1.27:concepts/scheduling-eviction/pod-priority-preemption#c2]. On 1.31, Kubernetes ships with two PriorityClasses: `system-cluster-critical` and `system-node-critical` [v1.31:concepts/scheduling-eviction/pod-priority-preemption#c2].",
@@ -3249,12 +3256,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1672,
+          "latency_ms": 1644,
           "timing_ms": {
-            "retrieve": 1466,
-            "first_attempt": 206,
+            "retrieve": 1446,
+            "first_attempt": 198,
             "retry": 0,
-            "total": 1672
+            "total": 1644
           },
           "retry_added": null,
           "answer": "The kubelet starts image garbage collection when disk usage exceeds the `HighThresholdPercent` value and stops when it falls to the `LowThresholdPercent` value [v1.27:concepts/architecture/garbage-collection#c8].",
@@ -3281,12 +3288,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1711,
+          "latency_ms": 1707,
           "timing_ms": {
-            "retrieve": 1700,
-            "first_attempt": 11,
+            "retrieve": 1695,
+            "first_attempt": 12,
             "retry": 0,
-            "total": 1711
+            "total": 1707
           },
           "retry_added": null,
           "answer": "The maximum value you can assign to your own PriorityClass is 1 billion [v1.27:concepts/scheduling-eviction/pod-priority-preemption#c3].",
@@ -3311,12 +3318,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1428,
+          "latency_ms": 1447,
           "timing_ms": {
-            "retrieve": 1417,
-            "first_attempt": 11,
+            "retrieve": 1437,
+            "first_attempt": 10,
             "retry": 0,
-            "total": 1428
+            "total": 1447
           },
           "retry_added": null,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts only cover releases 1.27 and 1.31 and do not mention the default container runtime for Kubernetes 1.36.",
@@ -3334,9 +3341,9 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1314,
+          "latency_ms": 3363,
           "timing_ms": {
-            "total": 1314
+            "total": 3363
           },
           "retry_added": null,
           "answer": "Nothing in the 1.27 or 1.31 documentation I indexed is relevant to this question, so I can't answer it from the docs.",
@@ -3414,14 +3421,14 @@
         "retrieval": 0,
         "generation_or_gates": 2
       },
-      "p95_latency_ms": 1835,
-      "median_latency_ms": 1495,
+      "p95_latency_ms": 5162,
+      "median_latency_ms": 1584,
       "median_step_ms": {
-        "retrieve": 1483,
-        "first_attempt": 10,
+        "retrieve": 1641,
+        "first_attempt": 11,
         "retry": 0
       },
-      "retries": "4 tried, 2 added sentences",
+      "retries": "5 tried, 2 added sentences",
       "most_confidently_wrong": [
         {
           "qid": "S-09",
@@ -3459,12 +3466,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1536,
+          "latency_ms": 1915,
           "timing_ms": {
-            "retrieve": 1408,
+            "retrieve": 1738,
             "first_attempt": 10,
-            "retry": 118,
-            "total": 1536
+            "retry": 167,
+            "total": 1915
           },
           "retry_added": 2,
           "answer": "On 1.27, you must enable the CloudDualStackNodeIPs feature gate to pass a dual‑stack `--node-ip` value to the kubelet when using an external cloud provider [v1.27:concepts/services-networking/dual-stack#c4]. On 1.31, the documentation does not mention a feature gate for using a dual‑stack `--node-ip` with a cloud provider [v1.31:concepts/services-networking/dual-stack#c4]. On 1.27, this section is marked FEATURE STATE: Kubernetes v1.27 [alpha] [v1.27:concepts/services-networking/dual-stack#c4].",
@@ -3504,12 +3511,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1580,
+          "latency_ms": 1949,
           "timing_ms": {
-            "retrieve": 1485,
-            "first_attempt": 94,
-            "retry": 1,
-            "total": 1580
+            "retrieve": 1813,
+            "first_attempt": 125,
+            "retry": 11,
+            "total": 1949
           },
           "retry_added": 1,
           "answer": "On 1.31, the Ceph RBD provisioner is marked as deprecated but still documented, indicating it can still be created [v1.31:concepts/storage/storage-classes#c17]. On 1.27, the internal provisioner for Ceph RBD is supported as shown in the provisioner table [v1.27:concepts/storage/storage-classes#c4].",
@@ -3544,15 +3551,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1558,
+          "latency_ms": 1821,
           "timing_ms": {
-            "retrieve": 1547,
-            "first_attempt": 10,
+            "retrieve": 1810,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1558
+            "total": 1821
           },
           "retry_added": null,
-          "answer": "On 1.31, you can create a service account token bound to a specific Node by using the `kubectl create token` command with the `--bound-object-kind Node --bound-object-name <node-name> --bound-object-uid` flags when the `ServiceAccountTokenNodeBinding` feature gate is enabled [v1.31:tasks/configure-pod-container/configure-service-account#c6]. On 1.27, the documentation excerpts do not describe a way to bind a service account token to a specific node [v1.27:concepts/security/service-accounts#c5]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.31 [beta] (feature gate `ServiceAccountTokenNodeBinding`) [v1.31:tasks/configure-pod-container/configure-service-account#c6]. The 1.27 documentation excerpts do not cover this.",
+          "answer": "On 1.31, you can create a service account token bound to a specific Node by using the `kubectl create token` command with the `--bound-object-kind Node --bound-object-name <node-name> --bound-object-uid` flags when the `ServiceAccountTokenNodeBinding` feature gate is enabled [v1.31:tasks/configure-pod-container/configure-service-account#c6]. On 1.27, the documentation excerpts do not describe a way to bind a service account token to a specific node [v1.27:concepts/security/service-accounts#c5]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.31 [beta] (feature gate `ServiceAccountTokenNodeBinding`) [v1.31:tasks/configure-pod-container/configure-service-account#c6]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "tasks/configure-pod-container/configure-service-account",
@@ -3589,15 +3596,15 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1135,
+          "latency_ms": 1261,
           "timing_ms": {
-            "retrieve": 1123,
-            "first_attempt": 10,
+            "retrieve": 1248,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1135
+            "total": 1261
           },
           "retry_added": null,
-          "answer": "On 1.31, QueueingHint is a callback function for deciding whether a Pod can be requeued to the active queue or backoff queue [v1.31:concepts/scheduling-eviction/scheduling-framework#c6]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.28 [beta] [v1.31:concepts/scheduling-eviction/scheduling-framework#c6]. The 1.27 documentation excerpts do not cover this.",
+          "answer": "On 1.31, QueueingHint is a callback function for deciding whether a Pod can be requeued to the active queue or backoff queue [v1.31:concepts/scheduling-eviction/scheduling-framework#c6]. On 1.31, this section is marked FEATURE STATE: Kubernetes v1.28 [beta] [v1.31:concepts/scheduling-eviction/scheduling-framework#c6]. Search found no passage about this in the 1.27 documentation.",
           "citations": [
             {
               "doc_id": "concepts/scheduling-eviction/scheduling-framework",
@@ -3628,12 +3635,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1470,
+          "latency_ms": 1502,
           "timing_ms": {
-            "retrieve": 1468,
-            "first_attempt": 2,
+            "retrieve": 1491,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1470
+            "total": 1502
           },
           "retry_added": null,
           "answer": "On 1.27, Memory QoS with cgroup v2 is in alpha stage [v1.27:concepts/workloads/pods/pod-qos#c6]. On 1.31, Memory QoS with cgroup v2 is in alpha stage [v1.31:concepts/workloads/pods/pod-qos#c6].",
@@ -3664,12 +3671,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1495,
+          "latency_ms": 1476,
           "timing_ms": {
-            "retrieve": 1483,
-            "first_attempt": 11,
-            "retry": 0,
-            "total": 1495
+            "retrieve": 1465,
+            "first_attempt": 10,
+            "retry": 1,
+            "total": 1476
           },
           "retry_added": 0,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not contain any statement about the maturity level (e.g., alpha, beta, stable) of the kubelet Memory Manager feature.",
@@ -3690,12 +3697,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1546,
+          "latency_ms": 1584,
           "timing_ms": {
-            "retrieve": 1545,
-            "first_attempt": 1,
+            "retrieve": 1573,
+            "first_attempt": 11,
             "retry": 0,
-            "total": 1546
+            "total": 1584
           },
           "retry_added": null,
           "answer": "Use `kubectl get nodes -o wide` and look at the `CONTAINER-RUNTIME` column to see the runtime and its version [v1.27:tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use#c2] [v1.31:tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use#c2].",
@@ -3728,12 +3735,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1438,
+          "latency_ms": 1444,
           "timing_ms": {
-            "retrieve": 1427,
+            "retrieve": 1433,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1438
+            "total": 1444
           },
           "retry_added": null,
           "answer": "Enable client certificate rotation by adding the `--rotate-certificates` flag to the kubelet process, which makes it automatically request a new certificate as the current one approaches expiration [v1.27:tasks/tls/certificate-rotation#c2].",
@@ -3760,12 +3767,12 @@
             true
           ],
           "marker_integrity": true,
-          "latency_ms": 1703,
+          "latency_ms": 1913,
           "timing_ms": {
-            "retrieve": 1692,
+            "retrieve": 1902,
             "first_attempt": 11,
             "retry": 0,
-            "total": 1703
+            "total": 1913
           },
           "retry_added": null,
           "answer": "When process namespace sharing is enabled, processes in a container are visible to all other containers in the same pod [v1.27:tasks/configure-pod-container/share-process-namespace#c1].",
@@ -3790,12 +3797,15 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1257,
+          "latency_ms": 5162,
           "timing_ms": {
-            "total": 1257
+            "retrieve": 3219,
+            "first_attempt": 921,
+            "retry": 1022,
+            "total": 5162
           },
-          "retry_added": null,
-          "answer": "Nothing in the 1.27 or 1.31 documentation I indexed is relevant to this question, so I can't answer it from the docs.",
+          "retry_added": 0,
+          "answer": "I can't answer this from the 1.27 or 1.31 documentation: The provided excerpts do not mention k9s or any keyboard shortcuts for switching namespaces.",
           "citations": []
         },
         {
@@ -3810,12 +3820,12 @@
           "both_versions_retrieved": null,
           "citations_valid": [],
           "marker_integrity": true,
-          "latency_ms": 1835,
+          "latency_ms": 1652,
           "timing_ms": {
-            "retrieve": 1827,
-            "first_attempt": 7,
-            "retry": 1,
-            "total": 1835
+            "retrieve": 1641,
+            "first_attempt": 11,
+            "retry": 0,
+            "total": 1652
           },
           "retry_added": 0,
           "answer": "I can't answer this from the 1.27 or 1.31 documentation: The excerpts do not mention OpenShift Routes, so they cannot be compared to Kubernetes Ingress.",
@@ -3876,11 +3886,11 @@
       }
     ]
   },
-  "runtime_s": 298,
+  "runtime_s": 337,
   "llm_replies": {
-    "live_calls": 0,
-    "replayed_from_cache": 109,
-    "mode": "replay",
+    "live_calls": 20,
+    "replayed_from_cache": 100,
+    "mode": "mixed",
     "note": "in a replay, latency excludes the model call; see the README for live latency"
   }
 }
