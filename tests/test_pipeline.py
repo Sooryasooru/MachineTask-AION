@@ -11,7 +11,7 @@ from rag.chunker import Chunk
 from rag.ingest import build_index
 from rag.llm import LLMError
 from rag.pipeline import Pipeline, load_known_terms, stage_notes
-from rag.retriever import Retriever, tokenize
+from rag.retriever import Hit, Retriever, tokenize
 from rag.validator import VerifiedCitation, VerifiedSentence
 from tests.test_ingest import fake_embed
 
@@ -316,3 +316,30 @@ def test_gap_lines_are_fixed_code_text() -> None:
     assert allowed_gaps(gaps, ["1.27", "1.31"]) == [
         "Search found no passage about this in the 1.27 documentation."
     ]
+
+
+def _chunk(cid: str, text: str, version: str = "1.31") -> Chunk:
+    return Chunk(
+        chunk_id=f"v{version}:tasks/mm#{cid}",
+        doc_id="tasks/mm",
+        version=version,
+        title="Memory Manager",
+        section=cid,
+        text=text,
+    )
+
+
+def test_maturity_question_gets_the_page_stage_line() -> None:
+    from types import SimpleNamespace  # pylint: disable=import-outside-toplevel
+
+    intro = _chunk("c1", "FEATURE STATE: Kubernetes v1.22 [beta]\n\nThe Memory Manager ...")
+    body = [_chunk(f"c{n}", f"Section {n} text.") for n in (6, 8, 10)]
+    retriever = SimpleNamespace(aliases={}, by_doc={("1.31", "tasks/mm"): [*body, intro]})
+    pipe = Pipeline(retriever, lambda m: "", set(), vocabulary={"x"})  # type: ignore[arg-type]
+    context = {"1.31": [Hit(c, 0.7) for c in body]}
+    pipe.add_page_stage(context)
+    assert [h.chunk.chunk_id for h in context["1.31"]][-1] == intro.chunk_id
+
+    already = {"1.31": [Hit(intro, 0.9)]}
+    pipe.add_page_stage(already)
+    assert len(already["1.31"]) == 1

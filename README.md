@@ -390,6 +390,11 @@ normal format. Rebuilding the index gives identical files every time.
   documentation." carries no `[chunk_id]`, because there's no passage to quote for
   something missing. Code writes that sentence; the AI only signals which release had
   nothing, so no uncited AI text reaches the answer.
+- **Recall@5 is measured per page, not per section.** S-06 found the right page but
+  not the section with its stage line; a page-level number can hide that.
+- **A few holdout unanswerables are plainly off-topic** (cloud pricing, k9s, Argo CD).
+  The brief asks for genuinely unanswerable ones; the 8 in the test set are on-topic
+  (top search scores 0.6–0.99), but these later ones are easier than they should be.
 - **Scoring is keyword-based.** It's reproducible, but stricter than a human reader
   (G-10's "1 billion").
 - **Example files aren't included.** Some task pages point to YAML files I didn't

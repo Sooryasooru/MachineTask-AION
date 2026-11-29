@@ -29,7 +29,7 @@ from rag.refusal import (
     check_retrieval,
     clean_question,
 )
-from rag.retriever import Hit, Retrieval, Retriever, tokenize
+from rag.retriever import Hit, Retrieval, Retriever, canonical_doc, tokenize
 from rag.rewrite import RewriteFn, retrieve_with_rewrite, rewrite_query
 from rag.validator import (
     VerifiedCitation,
@@ -192,6 +192,29 @@ class Pipeline:
                         context[other].append(Hit(twin, hit.score))
         return context
 
+    def add_page_stage(self, context: dict[str, list[Hit]]) -> None:
+        """For a maturity question, make sure each release sees its page's stage line.
+
+        A page-level FEATURE STATE line sits in the page's first chunk. Search can land
+        on other sections of the right page and miss it (S-06: four Memory Manager
+        sections, none with "beta"), and the model then rightly says the excerpts don't
+        give the maturity. If no chunk a release sees has a stage line, add the first
+        chunk of its top page, but only when that chunk has exactly one.
+        """
+        for version, hits in context.items():
+            if not hits or any(FEATURE_STATE_RE.search(h.chunk.text) for h in hits):
+                continue
+            doc = canonical_doc(hits[0].chunk.doc_id, self.retriever.aliases)
+            page = self.retriever.by_doc.get((version, doc), [])
+            intro = min(page, key=lambda c: int(c.chunk_id.rsplit("#c", 1)[1]), default=None)
+            seen = {h.chunk.chunk_id for h in hits}
+            if (
+                intro
+                and intro.chunk_id not in seen
+                and len(FEATURE_STATE_RE.findall(intro.text)) == 1
+            ):
+                hits.append(Hit(intro, hits[-1].score))
+
     def complete_versions(
         self, question: str, kept: list[VerifiedSentence]
     ) -> list[VerifiedSentence]:
@@ -279,6 +302,8 @@ class Pipeline:
             return refuse(weak, result.chunk_ids())
 
         context = self.build_context(result, pinned)
+        if MATURITY_QUESTION_RE.search(question):
+            self.add_page_stage(context)
         ids = list(
             dict.fromkeys(
                 result.chunk_ids() + [h.chunk.chunk_id for hs in context.values() for h in hs]
