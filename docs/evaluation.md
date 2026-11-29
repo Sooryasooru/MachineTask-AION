@@ -4,13 +4,14 @@
 
 | File | Size | Role |
 |---|---|---|
-| `eval/questions_holdout.jsonl` | 20 | Headline numbers from now on. Written and frozen (commit `3e8ada7`) before any of the week-two changes. Drafted with AI from the docs, each answer checked by me against the source line. |
-| `eval/questions_holdout2.jsonl` | 13 | Written and frozen after the first holdout run, before the follow-up fix that came from reading holdout answers. Same drafting and checking as the holdout. |
-| `eval/questions_test.jsonl` | 36 | Written before the first run. Seen during development (runs 1 to 3), so no longer unseen. |
-| `eval/questions_dev.jsonl` | 20 | Practice set for tuning: the original 10 dev questions plus the 10 written after run 1 (P-01 to P-10). |
-
-Test set by type: 9 version conflicts, 8 unanswerable, 3 false premise, 4 version
-gaps (only one release documents it), 8 factual, 4 procedural.
+| `eval/questions_test.jsonl` | 36 | Written before the first run. Tuned on in weeks one and two. |
+| `eval/questions_dev.jsonl` | 10 | Practice set; the only set the refusal threshold was set against. |
+| `eval/questions_postfail.jsonl` | 10 | Written after run 1's failures (P-01 to P-10), reported on its own. |
+| `eval/questions_holdout.jsonl` | 20 | Frozen (`3e8ada7`) before the retry and quote fixes. Drafted with AI, every answer checked by me. Stage notes later came from reading it. |
+| `eval/questions_holdout2.jsonl` | 13 | Frozen (`ec41e6e`) before the stage notes. Same drafting and checking. The release-name rule later came from reading G-05. |
+| `eval/questions_holdout3.jsonl` | 12 | Frozen (`8405a71`) before the query rewrite and the prompt experiment. Facts picked and checked by me; Claude drafted most wording. Never used to change code. |
+| `eval/questions_paraphrase.jsonl` | 15 | User-style rewrites of answerable questions; used to build the query rewrite. Search-only (`make recall`). |
+| `eval/questions_paraphrase2.jsonl` | 15 | User-style rewrites, frozen before the query rewrite was written. Search-only. |
 
 ### How the questions were found
 
@@ -74,17 +75,20 @@ caught (8/8 on test).
 
 ## Runs
 
-| Test set | Run 1 | Run 2 | Run 3 |
-|---|---|---|---|
-| Accuracy | 63.9% | 75.0% | 86.1% |
-| Version conflicts | 3/9 | 7/9 | 8/9 |
-| Wrongly refused | 28% | 24% | 8% |
-| Unanswerable refused | 11/11 | 11/11 | 11/11 |
+| | Holdout3 | Holdout2 | Holdout | Test |
+|---|---|---|---|---|
+| Week one, run 1 / 2 / 3 | – | – | – | 63.9% / 75.0% / 86.1% |
+| After clean-up | – | – | 70.0% | 86.1% |
+| After retry and quote fixes | – | 69.2% | 80.0% | 94.4% |
+| After stage notes | – | 84.6% | 95.0% | 94.4% |
+| After the release-name rule | 83.3% | 84.6% | 95.0% | 94.4% |
+| After the query rewrite (live) | 83.3% | 84.6% | 95.0% | 94.4% |
+| Prompt experiment, not merged (`prompt-v2`) | 75.0% | 92.3% | 95.0% | 91.7% |
 
-Run 3 replays run 2's recorded model replies exactly (0 live calls); only the
-checking after the model changed. Its changes came from an outside review of run 2
-and from the traces, after seeing failures on all three sets, so none of them is
-unseen any more.
+Week one: run 3 replays run 2's recorded replies (0 live calls); only the checking
+changed. Week two: every merged change was checked question by question, and none
+turned a correct answer wrong. The prompt experiment fixed D-10, G-05 and G-10 and
+broke T-27 (a new wrong refusal), G-07 and S-01, so it was not merged.
 
 ## NLI ablation (the check has since been removed)
 

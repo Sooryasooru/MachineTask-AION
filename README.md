@@ -17,34 +17,34 @@ manual. Ask a question, and the librarian looks it up in both editions, opens th
 matching pages side by side, and answers only with sentences it can point to, word
 for word. If it can't find support, it says so.
 
-**How well it works.** The headline is the question set the system had never seen
-when its last change was made:
+**How well it works.** The headline is holdout3: 12 questions whose facts I picked
+and checked myself, frozen before the last round of changes, and never used to
+change any code.
 
-| Unseen questions (holdout2, 13) | Result |
+| Holdout3 (12, unseen) | Result |
 |---|---|
-| Correct answers | **84.6%** (11 of 13) |
+| Correct answers | **83.3%** (10 of 12) |
 | Questions it should refuse, refused | **100%** (3 of 3) |
-| Version questions with both releases named | **3 of 3** |
+| Good questions wrongly refused | **1 of 9** (S-06) |
+| Version questions with both releases cited | **2 of 2** |
 | Quotes that match the source exactly | **100%** |
-| Good questions wrongly refused | **0%** |
 
-On every set, including the 36 test questions from week one (now **94.4%**, 9 of 9
-version questions), nothing that should be refused was answered, and no good
-question was refused.
-Where it still falls short: some answers are correct but leave out a detail, and
-one (G-05) said more than its quote supports. Both are explained below.
+Across all six question sets (101 questions), nothing that should be refused was
+answered. The misses are answers that leave out a detail, plus one wrong refusal.
+Asked the way real users type, search gets weaker; that's the main open issue (see
+[Real-user wording](#real-user-wording)).
 
 **How it got there.** Week one built and measured it in three runs. Week two, after
 a first review, removed what didn't earn its place and fixed what the misses showed,
-measuring before and after on questions frozen first:
+measuring each change on questions frozen before it:
 
 ```mermaid
 flowchart LR
-    W1["Week one<br/>test 64% → 75% → 86%"] --> C["Clean up<br/>514 lines removed<br/>same scores"]
-    C --> H1["Freeze holdout (20)<br/>70%"]
-    H1 --> F1["Retry + quote fixes<br/>holdout 80%, test 94%"]
-    F1 --> H2["Freeze holdout2 (13)<br/>69%"]
-    H2 --> F2["Stage notes<br/>holdout2 85%"]
+    W1["Week one<br/>test 64% → 75% → 86%"] --> C["Clean up<br/>same scores"]
+    C --> F1["Retry, quote fixes,<br/>stage notes<br/>holdouts 70→95%, 69→85%"]
+    F1 --> U["Real-user wording<br/>search 100% → 73%"]
+    U --> RW["Query rewrite<br/>no wrong refusals<br/>at the search gate"]
+    RW --> P["Prompt change<br/>fixed 3, broke 3<br/>not merged"]
 ```
 
 ## How an answer is made
@@ -225,24 +225,29 @@ More detail: [architecture](docs/architecture.md), [evaluation method](docs/eval
 Measured on my own laptop: HP Pavilion 14, 12th-gen Intel, 8 GB RAM, no GPU. The AI
 model was `gpt-oss-120b` on Groq's free tier. Reproduce with `make ingest && make eval`.
 
-| | Holdout2 (13) | Holdout (20) | Test (36) | Practice (20) |
-|---|---|---|---|---|
-| Still unseen? | **Yes** | Until the stage-note fix | No, tuned on | No, tuned on |
-| Correct answers | **84.6%** | 95.0% | 94.4% | 95.0% |
-| Unanswerable or trick questions refused | **3 of 3** | 5 of 5 | 11 of 11 | 5 of 5 |
-| Good questions wrongly refused | **0%** | 0% | 0% | 0% |
-| Hallucination rate (all incomplete; none answered what it should refuse) | 15.4% | 5.0% | 5.6% | 5.0% |
-| Version questions with both releases cited | **3 of 3** | 5 of 5 | 9 of 9 | 8 of 8 |
-| Quotes that exactly match the source | **100%** | 100% | 100% | 100% |
-| Right page found in the top 5 (search only) | **100%** | 100% | 100% | 100% |
+| | Holdout3 (12) | Holdout2 (13) | Holdout (20) | Test (36) | Practice (10) | Post-failure (10) |
+|---|---|---|---|---|---|---|
+| Used to change code? | **No** | One rule | Stage notes | Yes | Yes | Yes |
+| Correct answers | **83.3%** | 84.6% | 95.0% | 94.4% | 90.0% | 100% |
+| Should refuse, refused | **3 of 3** | 3 of 3 | 5 of 5 | 11 of 11 | 3 of 3 | 3 of 3 |
+| Good questions wrongly refused | **1 of 9** | 0 | 0 | 0 | 0 | 0 |
+| Hallucination rate (all incomplete answers) | 8.3% | 15.4% | 5.0% | 5.6% | 10.0% | 0% |
+| Version questions, both releases cited | **2 of 2** | 3 of 3 | 5 of 5 | 9 of 9 | 2 of 2 | 6 of 6 |
+| Quotes that exactly match the source | **100%** | 100% | 100% | 100% | 100% | 100% |
+| Right page in the top 5 (search only) | **100%** | 100% | 100% | 100% | 100% | 100% |
 
-**The question sets.** Test (36) was written before the first run. Practice (20) is
-the week-one practice set plus 10 questions written after run 1. In week two I
-froze two holdout sets before changing code: holdout (20) before the retry and quote
-fixes, holdout2 (13) before the stage-note fix. Claude drafted both from the docs; I
-checked every expected answer against its source line before freezing them (commits
-`3e8ada7` and `ec41e6e`). See
-[docs/evaluation.md](docs/evaluation.md).
+No answer in any set answered a question it should have refused; every hallucination
+counted here is an answer that left out a required fact.
+
+**The question sets.** Test (36) was written before the first run. Practice (10) was
+the only set the refusal threshold was set against. Post-failure (10) was written
+after run 1's failures and is reported on its own. In week two I froze three
+holdouts before changing code: holdout (20) before the retry and quote fixes,
+holdout2 (13) before the stage notes, holdout3 (12) before the query rewrite and the
+prompt experiment. Claude drafted holdout and holdout2 from the docs; I checked every
+expected answer against its source line. For holdout3 I picked and checked every
+fact; Claude found candidate pages and drafted most of the wording. Freeze commits:
+`3e8ada7`, `ec41e6e`, `8405a71`. See [docs/evaluation.md](docs/evaluation.md).
 
 **How answers are scored.** Automatically, with no AI judge. A question that should be
 refused counts as correct only if it's refused with no citations. An answerable one
@@ -262,28 +267,31 @@ differences, because the AI model isn't perfectly deterministic.
 
 ### Being upfront about every run
 
-| | Holdout2 | Holdout | Test |
-|---|---|---|---|
-| Week one, run 1 / 2 / 3 | – | – | 63.9% / 75.0% / 86.1% |
-| Week two, after clean-up (same behaviour) | – | 70.0% | 86.1% |
-| After retry and quote fixes | 69.2% | 80.0% | 94.4% |
-| After stage notes | **84.6%** | 95.0% | 94.4% |
+| | Holdout3 | Holdout2 | Holdout | Test |
+|---|---|---|---|---|
+| Week one, run 1 / 2 / 3 | – | – | – | 63.9% / 75.0% / 86.1% |
+| Week two, after clean-up (same behaviour) | – | – | 70.0% | 86.1% |
+| After retry and quote fixes | – | 69.2% | 80.0% | 94.4% |
+| After stage notes | – | 84.6% | 95.0% | 94.4% |
+| After the release-name rule | 83.3% | 84.6% | 95.0% | 94.4% |
+| After the query rewrite (live run) | **83.3%** | 84.6% | 95.0% | 94.4% |
+| Prompt experiment (not merged) | 75.0% | 92.3% | 95.0% | 91.7% |
 
 - **Week one:** run 1 to 2 changed the design after reading traces (twin passages
   from both releases); run 2 to 3 changed only the checking, after an outside review.
-- **Clean-up** removed the NLI checker, a benchmark script and unused report fields.
-  Test stayed at exactly 86.1%, which shows behaviour didn't change.
-- **Retry and quote fixes** came from test and practice failures only (T-07, T-23,
-  T-28, D-06). I didn't read holdout answers until after this run.
-- **Stage notes** came from reading the holdout misses (H-07 to H-09). That's why I
-  froze holdout2 first: its 69.2% → 84.6% is the honest measure of that fix.
-- **Nothing that passed before failed after.** Every question correct before each
-  change was still correct after it.
+- **Retry and quote fixes** came from test and practice failures only.
+- **Stage notes** came from reading holdout misses, so I froze holdout2 first: its
+  69.2% → 84.6% is the honest measure of that fix.
+- **The query rewrite** was built on 15 real-user questions and measured on 15 frozen
+  first. In the live run it fired on 9 questions (2 answerable, 7 unanswerable) and
+  changed no result: both answerable ones stayed right, all 7 stayed refused.
+- **The prompt experiment** asked the AI to name exact flags and limits and to say
+  only what each quote says. It fixed D-10, G-05 and G-10 but broke T-27 (now wrongly
+  refused), G-07 and S-01, and lowered holdout3. My rule was "no regressions or it
+  doesn't ship", so it lives on the `prompt-v2` branch, unmerged, with its report.
+- **Nothing that passed before failed after** any merged change.
 
-Earlier reports are kept in `eval/`: `eval_report_v1_baseline.json`,
-`eval_report_run2_live.json`, `eval_report_week2_baseline.json`,
-`eval_report_week2_after.json`, `eval_report_holdout2_before.json` and
-`eval_report_week2_final.json`.
+Reports for each step are in `eval/` (`eval_report_*.json`).
 
 ### The NLI experiment, and why it's gone
 
@@ -329,24 +337,20 @@ wrong" below means "highest score among the wrong answers", not a calibrated sig
 
 ### The three answers it gets most confidently wrong
 
-1. **G-05, selectable fields for custom resources (unseen).** The 1.31 part is right.
-   But the 1.27 sentence mentions `selectableFields` and "enabled by default in 1.31",
-   and the 1.27 passage it cites says neither. The quote is real, so the checker let it
-   through; the sentence says more than its quote. It's also missing "beta". I added a
-   rule after this: a sentence may only name a release it cites or its quote mentions.
-   It now drops that sentence, and nothing else in any of the 89 questions. It came from
-   reading holdout2, so holdout2's numbers are from before it. The wider weakness stays:
-   quotes are verified, the rest of a sentence isn't fully.
-2. **T-35, encryption at rest.** Correct and quoted, but it doesn't name
-   `--encryption-provider-config`, which the expected answer requires.
+1. **T-35, encryption at rest.** Correct and quoted for both releases, but it doesn't
+   name `--encryption-provider-config`, which the expected answer requires.
+2. **S-09, sharing process namespaces (unseen).** It explains what sharing does but
+   never names the `shareProcessNamespace` field, which is the whole answer.
 3. **T-36, pinning a Pod to a node.** Right in substance (label the node, use
    `nodeSelector`), but it doesn't say `kubectl label`. I left my expected answer as it
    was rather than change it after seeing the result.
 
-The other misses are the same kind as 2 and 3: correct but incomplete. D-10 skips
-`configMapKeyRef`, H-15 gives the 32-domain limit but not the 2,048-character one, and
-G-10 says "1 billion" where the scoring looks for `1000000000`. Search found the right
-page every time, so every remaining mistake comes from the answer step.
+The rest are the same kind (D-10, H-15, G-10), plus two worth naming. **S-06** is the
+only wrong refusal: 1.27 states the Memory Manager is beta, but the AI said the
+excerpts don't give its maturity. **G-05** used to cite a 1.27 passage for a claim
+about 1.31; the release-name rule now drops that sentence, and the answer is still
+missing "beta". Search found the right page every time, so every remaining mistake
+comes from the answer step.
 
 ## Features
 
@@ -355,7 +359,7 @@ Everything the brief asks for, plus:
 - A reranker, measured on both doc-style and user-style questions
 - A query rewrite for vague questions, measured on a set frozen before it was built
 - A `version` option to search only one release
-- Two frozen holdout sets, with before-and-after numbers for each change
+- Three frozen holdout sets and two real-user sets, with before-and-after numbers for each change
 - A web page where every citation opens its source passage
 - GitHub Actions running lint, type checks and tests on every push
 
@@ -372,37 +376,34 @@ normal format. Rebuilding the index gives identical files every time.
 
 ## Known issues
 
-- **A sentence can say more than its quote.** The checker confirms the quote is real
-  and that numbers, maturity words and release names match, but not every other
-  detail in the sentence (G-05 was caught by the release rule; others might not be).
-- **Some answers are correct but incomplete.** They leave out a flag, command or
-  second limit the question needed (T-35, T-36, D-10, H-15).
+- **Vague wording is harder.** For user-style questions, search finds the right page
+  73–100% of the time, against 100% for mine. The rewrite stops wrong refusals at the
+  search gate but can't fix a search that never finds the page.
+- **Some answers are correct but incomplete.** They leave out a flag, field or second
+  limit (T-35, T-36, S-09, D-10, H-15). A prompt change fixed some and broke others.
+- **One wrong refusal on unseen questions** (S-06).
+- **A sentence can say more than its quote.** Numbers, maturity words and release
+  names are checked, but not every other detail.
 - **Absence lines have no citation.** "Search found no passage about this in the 1.27
   documentation." carries no `[chunk_id]`, because there's no passage to quote for
   something missing. Code writes that sentence; the AI only signals which release had
   nothing, so no uncited AI text reaches the answer.
-- **Vague wording is harder.** Search finds the right page 73–100% of the time for
-  user-style questions, against 100% for mine. The rewrite stops wrong refusals but
-  can't fix a search that never finds the page.
 - **Scoring is keyword-based.** It's reproducible, but stricter than a human reader
   (G-10's "1 billion").
 - **Example files aren't included.** Some task pages point to YAML files I didn't
   ingest.
-- **Free-tier limits.** Groq allows only about one full live run per day, which is
-  one reason the recorded replies are included.
+- **Free-tier limits.** Groq allows about one full live run per day, which is one
+  reason the recorded replies are included. A fresh run needs both models
+  (`gpt-oss-120b` and, for the rewrite, `gpt-oss-20b`).
 
 ## Next steps
 
-Both main issues need a prompt change, which changes every AI reply. So the next
-step is a process, not a patch:
-1. Change the instruction: name the exact flag, command or limit, and make each
-   sentence say only what its quote says.
-2. Re-run every question live and compare question by question.
-3. Keep the change only if nothing that passes today fails.
-4. Confirm on a fresh holdout written before the change.
-
-With a paid key that's a day's work; on the free tier it's about two days of quota,
-and it would use up holdout2, so I left it here with the numbers honest.
+1. **Answer-level test on real-user wording.** The rewrite is measured at the search
+   step; running the 30 user-style questions end to end is the next measurement.
+2. **A narrower prompt change.** Keep "name the exact flag or limit", drop the rule
+   that made the AI over-cautious, and measure again with the same no-regression rule
+   on a fresh holdout.
+3. **A sentence-level support check** that doesn't refuse good answers the way NLI did.
 
 ## What I left out
 
