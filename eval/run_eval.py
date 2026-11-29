@@ -36,7 +36,7 @@ from rag.pipeline import Pipeline, load_default_pipeline
 
 ROOT = Path(__file__).resolve().parent.parent
 EVAL_DIR = ROOT / "eval"
-SPLITS = ("test", "dev", "postfail", "holdout", "holdout2", "holdout3")
+SPLITS = ("test", "dev", "postfail", "holdout", "holdout2", "holdout3", "paraphrase", "paraphrase2")
 SHOULD_REFUSE = {"unanswerable", "false_premise"}
 MARKER_RE = re.compile(r"\[[^\]]*#c\d+\]")
 
