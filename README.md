@@ -235,6 +235,7 @@ model was `gpt-oss-120b` on Groq's free tier. Reproduce with `make ingest && mak
 | Version questions, both releases cited | **2 of 2** | 3 of 3 | 5 of 5 | 9 of 9 | 2 of 2 | 6 of 6 |
 | Quotes that exactly match the source | **100%** | 100% | 100% | 100% | 100% | 100% |
 | Right page in the top 5 (search only) | **100%** | 100% | 100% | 100% | 100% | 100% |
+| p95 latency (final run) | 5.2 s | 3.4 s | 2.3 s | 4.8 s | 3.9 s | 4.3 s |
 
 No answer in any set answered a question it should have refused; every hallucination
 counted here is an answer that left out a required fact.
@@ -254,10 +255,11 @@ refused counts as correct only if it's refused with no citations. An answerable 
 counts only if the answer contains the expected facts, and for version questions,
 names and cites both releases.
 
-**Speed.** With the AI's replies replayed, a question takes about 1.5 seconds, nearly
-all of it search and reranking on the CPU. With live AI calls, answers usually take
-2–5 seconds; the slowest 5% took 11 seconds in the live week-two run, from the extra
-retry call and free-tier rate limits. `/ask` never waits more than 30 seconds.
+**Speed.** p95 latency in the table is from the final run, where most AI replies were
+replayed from the cache and only the questions the last changes touched ran live, so
+it mostly measures search, reranking and checking on the CPU (median 1.2–1.7 s). In a
+fully live run the slowest 5% took about 11 seconds, from the retry call and
+free-tier rate limits. `/ask` never waits more than 30 seconds.
 
 **Getting my exact numbers.** The AI's replies from my runs are saved in
 `eval/.llm_cache/`, so `make eval` replays them and reproduces every number above
