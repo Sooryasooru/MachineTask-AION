@@ -199,13 +199,13 @@ request logs how long search, the AI and the retry took.
 
 **Why the threshold is 0.05, and why it's low.** I set it on the practice set in week
 one and haven't changed it. Checked afterwards across all 92 questions that reach
-search:
+search, using the final scores (after any rewrite):
 
 | Threshold | Answerable questions refused by mistake (of 73) | Unanswerable caught (of 19) |
 |---|---|---|
-| 0.05 (used) | **0** | 4 |
-| 0.2 | 0 | 5 |
-| 0.5 | 2 | 7 |
+| 0.05 (used) | **0** | 3 |
+| 0.2 | 0 | 3 |
+| 0.5 | 1 | 4 |
 
 The lowest-scoring answerable question I wrote scored 0.21, but most unanswerable
 ones are on-topic and score 0.6–0.99, as high as real answers. No threshold separates

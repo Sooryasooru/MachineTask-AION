@@ -12,11 +12,17 @@
 3. **Retrieval.** For each release separately: BM25 top 30 and dense top 30, merged
    with reciprocal rank fusion (k = 60), the top 10 reranked by a cross-encoder,
    top k kept. Pages are grouped across releases by `doc_id` (with aliases for moved pages).
+   If the best rerank score is under `REWRITE_BELOW` (0.5), a small model
+   (`REWRITE_MODEL`) rewrites the question into the docs' terms, search runs again,
+   and the two results are merged per release, best score per chunk, top k kept
+   (`rag/rewrite.py`).
 4. **G1, weak retrieval.** If the best rerank score is under the threshold, refuse.
 5. **Context.** The top 3 chunks per release, plus each one's counterpart in the
    other release: same page and same heading path, or the most similar chunk of
-   that page. Chunks are trimmed to 1,000 characters for the prompt only; quotes
-   are always checked against the full chunk.
+   that page. For a maturity question, if no chunk a release sees has a FEATURE STATE
+   line, the first chunk of its top page is added when it has exactly one. Chunks are
+   trimmed to 1,000 characters for the prompt only; quotes are always checked against
+   the full chunk.
 6. **Generation.** The model returns JSON: sentences, each with chunk ids and
    quotes; optional "gaps" (a release doesn't cover the topic); or "not answerable"
    with what's missing.
@@ -24,8 +30,9 @@
 8. **G3.** No surviving sentence means a refusal, carrying the model's explanation
    of what is missing.
 9. **Assembly.** Code writes the answer from the surviving sentences, adds the
-   `[chunk_id]` markers and builds `citations` from the same objects. Gaps are kept
-   only if they are a plain "release X doesn't cover this" statement.
+   `[chunk_id]` markers and builds `citations` from the same objects. A plain
+   "release X doesn't cover this" gap from the model becomes a fixed, code-written
+   line ("Search found no passage about this in the X documentation.").
 
 Every path, including exceptions and an unreachable LLM, returns the same
 response schema.

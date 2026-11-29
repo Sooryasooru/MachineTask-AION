@@ -71,7 +71,8 @@ The earlier bge reranker showed the same pattern (0.977+, 0.877/0.893, 0.001). A
 separate the near-topic cases without refusing real questions, so G1 is set low
 (0.05) and only stops clearly unrelated questions. Near-topic unanswerables are
 handled by the model's own judgement and the validator, which is where they were
-caught (8/8 on test).
+caught (8/8 on test). The README has the same check across all 92 questions that
+reach search, with the final scores.
 
 ## Runs
 
