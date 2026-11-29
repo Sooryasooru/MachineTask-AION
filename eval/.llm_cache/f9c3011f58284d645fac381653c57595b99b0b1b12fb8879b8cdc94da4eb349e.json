@@ -1,0 +1,1 @@
+{"answerable":true,"sentences":[{"text":"Memory QoS with cgroup v2 is in alpha.","citations":[{"chunk_id":"v1.27:concepts/workloads/pods/pod-qos#c6","quote":"FEATURE STATE: Kubernetes v1.22 [alpha]"},{"chunk_id":"v1.31:concepts/workloads/pods/pod-qos#c6","quote":"FEATURE STATE: Kubernetes v1.22 [alpha]"}]}],"gaps":[],"missing":null}

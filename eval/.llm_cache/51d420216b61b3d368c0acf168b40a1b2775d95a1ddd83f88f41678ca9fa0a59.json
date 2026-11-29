@@ -1,0 +1,3 @@
+[
+{"answerable":true,"sentences":[{"text":"On 1.31, you can add a new ServiceCIDR by creating a ServiceCIDR object that specifies the desired CIDR range, for example using `kubectl apply -f -` with `apiVersion: networking.k8s.io/v1beta1` kind ServiceCIDR and a `spec.cidr` list such as `- 10.96.0.0/24`","citations":[{"chunk_id":"v1.31:tasks/network/extend-service-ip-ranges#c3","quote":"cat <EOF | kubectl apply -f -\napiVersion: networking.k8s.io/v1beta1\nkind: ServiceCIDR\nmetadata:\n  name: newcidr1\nspec:\n  cidrs:\n  - 10.96.0.0/24"}]}]},"gaps",":",["The 1.27 documentation excerpts do not cover this."],"missing",":",""
+]
