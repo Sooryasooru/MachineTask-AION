@@ -29,14 +29,6 @@ HEADING_LABELS = {
 }
 ADMONITIONS = {"note": "Note:", "caution": "Caution:", "warning": "Warning:"}
 DROP_BLOCKS = ("comment", "mermaid")
-DROP_TAGS = (
-    "include",
-    "version-check",
-    "glossary_definition",
-    "thirdparty-content",
-    "legacy-repos-deprecation",
-    "figure",
-)
 
 FRONT_MATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 SHORTCODE_RE = re.compile(r"\{\{[<%]\s*(/?)\s*([\w-]+)(.*?)\s*[>%]\}\}", re.S)
@@ -180,7 +172,9 @@ def render_shortcodes(
             return f"(example file: {attrs['file']})" if "file" in attrs else ""
         if name == "tab":
             return f"{attrs['name']}:" if "name" in attrs else ""
-        return ""  # DROP_TAGS and anything unknown: keep inner text, drop the tag
+        # include, version-check, glossary_definition, figure and anything unknown:
+        # keep the inner text, drop the tag
+        return ""
 
     return SHORTCODE_RE.sub(replace, body)
 

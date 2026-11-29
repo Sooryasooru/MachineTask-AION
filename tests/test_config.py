@@ -3,5 +3,6 @@
 from app.config import Settings
 
 
-def test_default_port() -> None:
-    assert Settings().port == 8080
+def test_default_refusal_threshold() -> None:
+    # Set on the practice set in week one and never re-tuned (see README).
+    assert Settings().refusal_threshold == 0.05

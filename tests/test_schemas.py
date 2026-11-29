@@ -1,6 +1,6 @@
 """The response schema is part of the contract, so it gets tested first."""
 
-from app.schemas import AskRequest, AskResponse, Citation
+from app.schemas import AskResponse, Citation
 
 
 def test_refusal_has_every_field() -> None:
@@ -8,11 +8,6 @@ def test_refusal_has_every_field() -> None:
     data = resp.model_dump()
     assert set(data) == {"answer", "refused", "citations", "retrieved_chunk_ids", "latency_ms"}
     assert data["citations"] == []
-
-
-def test_empty_question_is_accepted() -> None:
-    # An empty question must reach our own guard, not fail validation.
-    assert AskRequest(question="").question == ""
 
 
 def test_citation_round_trip() -> None:

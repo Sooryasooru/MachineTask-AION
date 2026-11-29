@@ -20,7 +20,7 @@ def _env(name: str, default: str) -> str:
 class Settings:
     """Everything configurable lives here. No keys or absolute paths in code."""
 
-    port: int = int(_env("PORT", "8080"))
+    # PORT (default 8080) is read by uvicorn's command line in the Makefile and Dockerfile.
 
     # Any OpenAI-compatible chat endpoint: Groq, Ollama (/v1), Gemini, OpenRouter...
     llm_base_url: str = _env("LLM_BASE_URL", "https://api.groq.com/openai/v1")

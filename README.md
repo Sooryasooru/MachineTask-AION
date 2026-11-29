@@ -112,7 +112,7 @@ Add `"version": "1.27"` or `"1.31"` to search only one release.
 | `make eval` | Runs all four question sets and writes `eval_report.json` |
 | `make recall` | Measures search on its own, for each search mode |
 | `make smoke` | Runs the brief's edge cases against a running server |
-| `make check` | Lint, type checks and 80 tests (also runs on GitHub on every push) |
+| `make check` | Lint, type checks and tests (also runs on GitHub on every push) |
 
 All settings are environment variables (see `.env.example`), and dependencies are
 pinned to the versions the numbers here were measured with.

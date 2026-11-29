@@ -2,21 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import BaseModel, Field
-
-
-class AskRequest(BaseModel):
-    """Body of POST /ask.
-
-    Fields are deliberately loose. Bad input should come back as a schema-valid
-    refusal, not a 422 from the framework.
-    """
-
-    question: str = ""
-    top_k: int = 5
-    version: Literal["1.27", "1.31"] | None = None
 
 
 class Citation(BaseModel):
