@@ -39,7 +39,7 @@ requirements, the design decisions and the testing; Claude wrote most of the cod
 - Wrote the script that listed candidate version conflicts, and helped diagnose
   failures from the eval traces
 
-## Week two (after the first review)
+## In second try (after the first submission)
 
 - **I set the goal and the limits:** clean and honest, nothing heavy, no answer that
   passes today may break, and every change measured on questions frozen before it.
