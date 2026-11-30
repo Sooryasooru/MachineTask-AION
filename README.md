@@ -33,8 +33,10 @@ is no longer unseen.
 Across all six question sets (101 questions), nothing that should be refused was
 answered and no good question is wrongly refused. The misses are answers that leave
 out a detail.
-Asked the way real users type, search gets weaker; that's the main open issue (see
-[Real-user wording](#real-user-wording)).
+
+Asked the way real users type, it is weaker: on 15 user-style questions frozen before
+the query rewrite and the second look were written, it answers 73.3% correctly and wrongly refuses 2 of 15. That's
+the main open issue (see [Real-user wording](#real-user-wording)).
 
 **How it got there.** Week one built and measured it in three runs. Week two, after
 a first review, removed what didn't earn its place and fixed what the misses showed,
@@ -48,6 +50,7 @@ flowchart LR
     U --> RW["Query rewrite<br/>no wrong refusals<br/>at the search gate"]
     RW --> P["Prompt change<br/>fixed 3, broke 3<br/>not merged"]
     P --> S["Stage-line fix<br/>holdout3 83% → 92%"]
+    S --> L["Second look before refusing<br/>user-style 40% → 73%"]
 ```
 
 ## How an answer is made
@@ -238,7 +241,7 @@ model was `gpt-oss-120b` on Groq's free tier. Reproduce with `make ingest && mak
 | Version questions, both releases cited | **2 of 2** | 3 of 3 | 5 of 5 | 9 of 9 | 2 of 2 | 6 of 6 |
 | Quotes that exactly match the source | **100%** | 100% | 100% | 100% | 100% | 100% |
 | Right page in the top 5 (search only) | **100%** | 100% | 100% | 100% | 100% | 100% |
-| p95 latency (final run) | 3.3 s | 3.4 s | 4.6 s | 3.0 s | 3.4 s | 3.6 s |
+| Median / p95 latency (final run) | 1.6 / 7.9 s | 1.7 / 7.4 s | 1.6 / 6.4 s | 1.9 / 23.4 s | 1.7 / 8.2 s | 1.6 / 5.8 s |
 
 No answer in any set answered a question it should have refused; every hallucination
 counted here is an answer that left out a required fact.
@@ -258,11 +261,13 @@ refused counts as correct only if it's refused with no citations. An answerable 
 counts only if the answer contains the expected facts, and for version questions,
 names and cites both releases.
 
-**Speed.** p95 latency in the table is from the final run, where most AI replies were
-replayed from the cache and only the questions the last changes touched ran live, so
-it mostly measures search, reranking and checking on the CPU (median 1.4–2.0 s). In a
-fully live run the slowest 5% took about 11 seconds, from the retry call and
-free-tier rate limits. `/ask` never waits more than 30 seconds.
+**Speed.** Latency is from the final run. Most AI replies there were replayed from the
+cache, so the median (1.6–1.9 s) is mostly search and reranking on the CPU. The slow
+tail is real cost, though: a question about to be refused gets a second look, which
+is one or two more AI calls, and on Groq's free tier those wait for the per-minute
+token limit. That's why test, with 11 questions it should refuse, has a 23-second p95.
+`/ask` gives up after 30 seconds and returns a refusal, so in the service a second
+look that runs past that is cut short.
 
 **Getting my exact numbers.** The AI's replies from my runs are saved in
 `eval/.llm_cache/`, so `make eval` replays them and reproduces every number above
@@ -282,6 +287,7 @@ differences, because the AI model isn't perfectly deterministic.
 | After the query rewrite (live run) | **83.3%** | 84.6% | 95.0% | 94.4% |
 | Prompt experiment (not merged) | 75.0% | 92.3% | 95.0% | 91.7% |
 | After the stage-line fix (from S-06) | **91.7%** | 84.6% | 95.0% | 94.4% |
+| After the second look before refusing | 91.7% | 84.6% | 95.0% | 94.4% |
 
 - **Week one:** run 1 to 2 changed the design after reading traces (twin passages
   from both releases); run 2 to 3 changed only the checking, after an outside review.
@@ -297,6 +303,8 @@ differences, because the AI model isn't perfectly deterministic.
   doesn't ship", so it lives on the `prompt-v2` branch, unmerged, with its report.
 - **The stage-line fix** came from holdout3's one wrong refusal (S-06). It triggers on
   S-06 alone across all 101 questions, so holdout3's unseen score stays 83.3%.
+- **The second look** came from the real-user sets, built on paraphrase and judged
+  on paraphrase2 (frozen first): 40.0% → 73.3% there, nothing else changed.
 - **Nothing that passed before failed after** any merged change.
 
 Reports for each step are in `eval/` (`eval_report_*.json`).
@@ -332,8 +340,23 @@ building it (paraphrase2). Right page in the top 5, search only:
 | Under the refusal threshold | 0 / 0 | 3 / 3 | **0 / 0** |
 
 (paraphrase / paraphrase2.) Recall barely moved, but every vague question that would
-have been refused before reaching the AI now gets an answer attempt, which is what
-the rewrite is for. Fifteen questions per set is small: one question is 7 points.
+have been refused before reaching the AI now gets an answer attempt.
+
+End to end, answers were much worse than search suggested. Most wrong refusals had
+the right page but the wrong sections of it in front of the AI, so it rightly said
+"the excerpts don't say". A second look before refusing (search again in the docs'
+terms, show 5 passages per release instead of 3) fixed most of them:
+
+| Answers, user wording | paraphrase (built on) | paraphrase2 (frozen first) |
+|---|---|---|
+| Correct, before the second look | 53.3% | 40.0% |
+| Correct, after | 60.0% | **73.3%** |
+| Good questions wrongly refused, after | 4 of 15 | 2 of 15 |
+
+It only runs for questions about to be refused, so no answer that passed could
+change, and none did: the other six sets are identical, and all 28 questions that
+should be refused still are. Fifteen questions per set is small: one question is
+7 points.
 
 ### Is a confident answer more often right?
 
@@ -386,9 +409,12 @@ normal format. Rebuilding the index gives identical files every time.
 
 ## Known issues
 
-- **Vague wording is harder.** For user-style questions, search finds the right page
-  73–100% of the time, against 100% for mine. The rewrite stops wrong refusals at the
-  search gate but can't fix a search that never finds the page.
+- **Vague wording is harder.** On user-style questions, search finds the right page
+  73–93% of the time against 100% for mine, and the unseen set still has 2 of 15 good
+  questions wrongly refused. The rewrite and the second look help, but can't fix a
+  search that never finds the page.
+- **Refusals are slower.** The second look costs one or two more AI calls on every
+  question it refuses; on the free tier that's the slow tail in the latency row.
 - **Some answers are correct but incomplete.** They leave out a flag, field or second
   limit (T-35, T-36, S-09, D-10, H-15). A prompt change fixed some and broke others.
 - **A sentence can say more than its quote.** Numbers, maturity words and release

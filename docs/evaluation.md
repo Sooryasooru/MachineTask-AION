@@ -10,8 +10,8 @@
 | `eval/questions_holdout.jsonl` | 20 | Frozen (`3e8ada7`) before the retry and quote fixes. Drafted with AI, every answer checked by me. Stage notes later came from reading it. |
 | `eval/questions_holdout2.jsonl` | 13 | Frozen (`ec41e6e`) before the stage notes. Same drafting and checking. The release-name rule later came from reading G-05. |
 | `eval/questions_holdout3.jsonl` | 12 | Frozen (`8405a71`) before the query rewrite and the prompt experiment. Facts picked and checked by me; Claude drafted most wording. Never used to change code. |
-| `eval/questions_paraphrase.jsonl` | 15 | User-style rewrites of answerable questions; used to build the query rewrite. Search-only (`make recall`). |
-| `eval/questions_paraphrase2.jsonl` | 15 | User-style rewrites, frozen before the query rewrite was written. Search-only. |
+| `eval/questions_paraphrase.jsonl` | 15 | User-style rewrites of answerable questions; used to build the query rewrite and the second look. |
+| `eval/questions_paraphrase2.jsonl` | 15 | User-style rewrites, frozen before the query rewrite and the second look were written. |
 
 ### How the questions were found
 
@@ -86,6 +86,7 @@ reach search, with the final scores.
 | After the query rewrite (live) | 83.3% | 84.6% | 95.0% | 94.4% |
 | Prompt experiment, not merged (`prompt-v2`) | 75.0% | 92.3% | 95.0% | 91.7% |
 | After the stage-line fix (from holdout3's S-06) | 91.7% | 84.6% | 95.0% | 94.4% |
+| After the second look before refusing | 91.7% | 84.6% | 95.0% | 94.4% |
 
 Week one: run 3 replays run 2's recorded replies (0 live calls); only the checking
 changed. Week two: every merged change was checked question by question, and none
