@@ -225,6 +225,10 @@ function render(data) {
   $("retrieved").hidden = data.retrieved_chunk_ids.length === 0;
 }
 
+// Markdown wraps lines at ~80 characters; join those, keep blank-line paragraph breaks.
+// Applied per piece after the quotes are matched, so highlights stay exact.
+const tidy = (s) => s.replace(/([^\n])\n(?!\n)/g, "$1 ");
+
 async function openChunk(id, btn) {
   document.querySelectorAll(".cite").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
   const res = await fetch("/chunk?id=" + encodeURIComponent(id));
@@ -239,14 +243,14 @@ async function openChunk(id, btn) {
   for (const q of found.sort((a, b) => c.text.indexOf(a) - c.text.indexOf(b))) {
     const at = rest.indexOf(q);
     if (at < 0) continue;
-    text.append(rest.slice(0, at), el("mark", { textContent: q }));
+    text.append(tidy(rest.slice(0, at)), el("mark", { textContent: tidy(q) }));
     rest = rest.slice(at + q.length);
   }
-  text.append(rest);
+  text.append(tidy(rest));
   $("chunk").className = `panel chunk ${vclass(c.version)}`;
   $("chunk").replaceChildren(
     el("p", { className: "label", textContent: `Source · ${c.version} · ${c.doc_id}` }),
-    el("p", { className: "where", textContent: `${c.title} › ${c.section}` }),
+    el("p", { className: "where", textContent: c.section && c.section !== c.title ? `${c.title} › ${c.section}` : c.title }),
     el("p", { className: "id", textContent: c.chunk_id }),
     text,
   );
