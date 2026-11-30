@@ -1,0 +1,1 @@
+{"answerable":false,"sentences":[],"gaps":[],"missing":"The provided documentation excerpts cover releases 1.27 and 1.31 only; they do not contain any information about Kubernetes version 1.35, so the default maxSurge value for Deployments in 1.35 is not described."}

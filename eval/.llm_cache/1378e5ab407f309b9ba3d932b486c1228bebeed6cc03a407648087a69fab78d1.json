@@ -1,0 +1,1 @@
+{"answerable":false,"sentences":[],"gaps":[],"missing":"The excerpts describe how to configure a custom start ordinal using .spec.ordinals.start and that a feature gate must be enabled, but they do not state whether relying on a non‑zero start ordinal is safe or recommended."}

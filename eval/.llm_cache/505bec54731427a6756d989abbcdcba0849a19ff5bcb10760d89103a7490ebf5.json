@@ -1,0 +1,1 @@
+{"answerable":false,"sentences":[],"gaps":[],"missing":"The excerpts describe a 1MiB size limit for Secrets but do not specify any size limit for passwords or certificate objects stored in kubeconfig files."}

@@ -1,0 +1,1 @@
+{"answerable":true,"sentences":[{"text":"On a brand new cluster the only built‑in namespace listed is the default namespace.","citations":[{"chunk_id":"v1.27:tasks/administer-cluster/namespaces#c6","quote":"NAME          STATUS    AGE       LABELS\ndefault       Active    32m       <none>"}]}],"gaps":[],"missing":""}
