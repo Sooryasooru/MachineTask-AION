@@ -225,9 +225,9 @@ function render(data) {
   $("retrieved").hidden = data.retrieved_chunk_ids.length === 0;
 }
 
-// Markdown wraps lines at ~80 characters; join those, keep blank-line paragraph breaks.
-// Applied per piece after the quotes are matched, so highlights stay exact.
-const tidy = (s) => s.replace(/([^\n])\n(?!\n)/g, "$1 ");
+// Markdown wraps lines at ~80 characters; join those, but keep paragraph breaks and
+// list items. Applied per piece after the quotes are matched, so highlights stay exact.
+const tidy = (s) => s.replace(/([^\n])\n(?!\n|\s*(?:[*-]|\d+\.)\s)/g, "$1 ");
 
 async function openChunk(id, btn) {
   document.querySelectorAll(".cite").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
