@@ -3,99 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kubernetes docs, 1.27 and 1.31</title>
+<title>Kubernetes docs, checked: 1.27 and 1.31</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f6f7f5;
-    --ink: #1c2226;
-    --muted: #5e6a70;
-    --rule: #d8ddda;
-    --r127: #1f6f78;
-    --r131: #6a4fa6;
-    --r127-soft: #e3eff0;
-    --r131-soft: #ece8f5;
-    --refused: #eceeec;
+    --stone: #eef1ec;
+    --card: #fbfcfa;
+    --ink: #1f2a24;
+    --muted: #5b6660;
+    --rule: #cfd6d0;
+    --hush: #e4e8e3;
+    --r127: #a0661b;
+    --r127-soft: #f3e6d2;
+    --r127-deep: #6e440f;
+    --r131: #7a3e6a;
+    --r131-soft: #eedde9;
+    --r131-deep: #5a2b4d;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
     --serif: "Source Serif 4", Georgia, serif;
-    --sans: "Public Sans", system-ui, sans-serif;
-    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans); }
+  body { margin: 0; background: var(--stone); color: var(--ink); font: 16px/1.5 var(--sans); }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  button, select, textarea { font: inherit; color: inherit; }
 
-  .page { max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; }
-  header h1 { font: 600 1.75rem/1.2 var(--serif); margin: 0 0 6px; }
-  header p { margin: 0; color: var(--muted); max-width: 68ch; }
-  .legend { display: inline-flex; gap: 14px; margin-left: 4px; }
-  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+  .page { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; }
+
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+  header h1 { font: 600 1.35rem/1.25 var(--sans); letter-spacing: -0.01em; margin: 0; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; max-width: 62ch; }
+  .legend { display: flex; gap: 16px; font-size: 0.85rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
   .legend .l127::before { background: var(--r127); }
   .legend .l131::before { background: var(--r131); }
 
-  form { margin: 28px 0 10px; display: flex; flex-wrap: wrap; gap: 10px; }
-  textarea { flex: 1 1 100%; width: 100%; min-height: 64px; resize: vertical; padding: 12px 14px;
-    font: 1.05rem/1.45 var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
-  select, button { font: 500 0.95rem var(--sans); border-radius: 6px; padding: 9px 14px; border: 1px solid var(--rule); background: #fff; color: var(--ink); }
-  button[type=submit] { margin-left: auto; padding: 9px 22px; background: var(--ink); color: var(--paper); border-color: var(--ink); cursor: pointer; }
-  button[type=submit]:disabled { opacity: 0.55; cursor: progress; }
-  .examples { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 0.92rem; }
-  .examples button { text-align: left; border: none; background: none; padding: 2px 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; cursor: pointer; font-weight: 400; }
-  .examples button:hover { text-decoration-color: var(--ink); }
+  form { margin-top: 22px; display: flex; gap: 8px; align-items: stretch; }
+  textarea { flex: 1; min-height: 48px; max-height: 160px; resize: none; overflow-y: auto; padding: 12px 14px; line-height: 1.4;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
+  textarea::placeholder { color: #87918b; }
+  select { padding: 0 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; font-size: 0.92rem; color: var(--muted); cursor: pointer; }
+  button[type=submit] { padding: 0 24px; background: var(--ink); color: var(--stone); border: 0; border-radius: 10px; font-weight: 500; cursor: pointer; }
+  button[type=submit]:hover { background: #33433a; }
+  button[type=submit][aria-busy=true] { cursor: progress; background: #4a5a51; }
 
-  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; margin-top: 32px; }
-  .answer h2, .evidence h2 { font: 600 1rem var(--sans); margin: 0 0 12px; }
-  .status { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
-  .prose { font: 1.15rem/1.65 var(--serif); max-width: 66ch; }
-  .prose p { margin: 0 0 0.9em; }
-  .refused { background: var(--refused); border-left: 3px solid var(--muted); padding: 14px 18px; border-radius: 0 6px 6px 0; }
-  .empty { color: var(--muted); }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .examples button { border: 1px solid var(--rule); background: transparent; border-radius: 999px; padding: 5px 12px;
+    font-size: 0.85rem; color: var(--muted); cursor: pointer; text-align: left; }
+  .examples button:hover { border-color: var(--ink); color: var(--ink); }
 
-  .cite { font: 600 0.72rem/1 var(--sans); padding: 3px 6px 2px; margin: 0 2px; border-radius: 4px; border: 1px solid; cursor: pointer; vertical-align: 2px; background: #fff; }
-  .cite.v127 { color: var(--r127); border-color: var(--r127); }
-  .cite.v131 { color: var(--r131); border-color: var(--r131); }
-  .cite[aria-pressed=true].v127 { background: var(--r127); color: #fff; }
-  .cite[aria-pressed=true].v131 { background: var(--r131); color: #fff; }
+  main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-top: 24px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; }
+  .label { font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; }
 
-  .evidence { position: sticky; top: 20px; align-self: start; }
-  .chunk { border-top: 3px solid var(--rule); padding-top: 12px; }
-  .chunk.v127 { border-color: var(--r127); }
-  .chunk.v131 { border-color: var(--r131); }
-  .chunk .where { font-size: 0.92rem; margin: 0 0 4px; }
-  .chunk .id { font: 0.78rem var(--mono); color: var(--muted); word-break: break-all; margin: 0 0 12px; }
-  .chunk pre { white-space: pre-wrap; font: 0.9rem/1.55 var(--sans); margin: 0; max-height: 60vh; overflow: auto; }
-  .chunk mark { padding: 1px 0; color: inherit; }
+  .claims p { font-size: 1.04rem; line-height: 1.7; margin: 0 0 12px; }
+  .claims p:last-child { margin-bottom: 0; }
+  .empty { color: var(--muted); margin: 0; }
+
+  .refused { background: var(--hush); border-radius: 10px; padding: 14px 16px; }
+  .refused strong { display: block; font-weight: 500; margin-bottom: 4px; }
+  .refused p { margin: 0; color: #3b4741; line-height: 1.6; }
+
+  .cite { font: 500 0.74rem/1 var(--mono); padding: 4px 7px; margin: 0 2px; border-radius: 5px; border: 0; cursor: pointer; vertical-align: 1px; }
+  .cite.v127 { background: var(--r127-soft); color: var(--r127-deep); }
+  .cite.v131 { background: var(--r131-soft); color: var(--r131-deep); }
+  .cite[aria-pressed=true].v127 { box-shadow: 0 0 0 2px var(--r127); }
+  .cite[aria-pressed=true].v131 { box-shadow: 0 0 0 2px var(--r131); }
+
+  .evidence { position: sticky; top: 16px; }
+  .chunk { border-left: 4px solid var(--rule); border-radius: 0 12px 12px 0; }
+  .chunk.v127 { border-left-color: var(--r127); }
+  .chunk.v131 { border-left-color: var(--r131); }
+  .chunk .where { font-size: 0.95rem; font-weight: 500; margin: 0 0 2px; }
+  .chunk .id { font: 0.75rem var(--mono); color: var(--muted); word-break: break-all; margin: 0 0 14px; }
+  .chunk .text { white-space: pre-wrap; font: 0.98rem/1.7 var(--serif); color: #34403a; margin: 0; max-height: 62vh; overflow: auto; }
+  .chunk mark { color: inherit; border-radius: 2px; padding: 1px 2px; }
   .chunk.v127 mark { background: var(--r127-soft); box-shadow: inset 0 -2px var(--r127); }
   .chunk.v131 mark { background: var(--r131-soft); box-shadow: inset 0 -2px var(--r131); }
 
-  details { margin-top: 28px; color: var(--muted); font-size: 0.9rem; }
+  details { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hush); color: var(--muted); font-size: 0.85rem; }
   details summary { cursor: pointer; }
-  details ul { padding-left: 18px; font: 0.8rem/1.7 var(--mono); }
+  details ul { margin: 10px 0 0; padding-left: 18px; font: 0.76rem/1.8 var(--mono); }
 
-  @media (max-width: 860px) {
+  @media (max-width: 880px) {
+    form { flex-wrap: wrap; }
+    textarea { flex-basis: 100%; }
+    select { flex: 1; min-height: 42px; }
+    button[type=submit] { flex: 1; min-height: 42px; }
     main { grid-template-columns: 1fr; }
     .evidence { position: static; }
-    select { flex: 1 1 40%; }
-    button[type=submit] { flex: 1 1 100%; margin-left: 0; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .chunk { animation: show 160ms ease-out; }
-    @keyframes show { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .chunk { animation: show 180ms ease-out; }
+    @keyframes show { from { opacity: 0; transform: translateX(6px); } to { opacity: 1; transform: none; } }
   }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <h1>Ask the Kubernetes docs, and check every claim</h1>
-    <p>Answers come only from the 1.27 and 1.31 documentation. Each claim is marked with the release it came from.
-      Select a marker to read the source passage.
-      <span class="legend"><span class="l127">1.27</span><span class="l131">1.31</span></span></p>
+    <div>
+      <h1>Kubernetes docs, checked</h1>
+      <p>Answers come only from the 1.27 and 1.31 documentation, and every claim links to the passage it quotes.</p>
+    </div>
+    <div class="legend" aria-label="Release colours"><span class="l127">1.27</span><span class="l131">1.31</span></div>
   </header>
 
   <form id="ask">
-    <textarea id="q" name="q" aria-label="Question" placeholder="For example: how far can the kubelet lag behind the API server?" required></textarea>
+    <textarea id="q" name="q" rows="1" aria-label="Question" placeholder="How far can the kubelet lag behind the API server?" required></textarea>
     <select id="version" aria-label="Releases to search">
       <option value="">Both releases</option>
       <option value="1.27">1.27 only</option>
@@ -109,7 +126,6 @@
     <button type="submit" id="go">Ask</button>
   </form>
   <div class="examples" aria-label="Example questions">
-    <span>Try:</span>
     <button type="button">How many minor versions may the kubelet lag behind kube-apiserver?</button>
     <button type="button">What is the feature state of Evented PLEG?</button>
     <button type="button">How do I mount an OCI image as a volume in a Pod?</button>
@@ -118,18 +134,16 @@
   </div>
 
   <main>
-    <section class="answer" aria-live="polite">
-      <h2>Answer</h2>
-      <div id="status" class="status"></div>
-      <div id="answer" class="prose"><p class="empty">Ask a question to see an answer here.</p></div>
+    <section class="panel" aria-live="polite">
+      <p class="label" id="status">Answer</p>
+      <div id="answer" class="claims"><p class="empty">Ask a question, or pick one of the examples above.</p></div>
       <details id="retrieved" hidden>
-        <summary>Passages retrieved</summary>
+        <summary>Passages searched</summary>
         <ul id="retrieved-list"></ul>
       </details>
     </section>
     <aside class="evidence">
-      <h2>Source passage</h2>
-      <div id="chunk"><p class="empty">Select a 1.27 or 1.31 marker in the answer to read the passage it cites, with the quoted words highlighted.</p></div>
+      <div id="chunk" class="panel chunk"><p class="label">Source</p><p class="empty">Select a 1.27 or 1.31 marker in the answer to read the passage it quotes, with the quoted words highlighted.</p></div>
     </aside>
   </main>
 </div>
@@ -142,56 +156,72 @@ const el = (tag, props = {}, kids = []) => {
   return node;
 };
 const vclass = (v) => (v === "1.27" ? "v127" : "v131");
+const MARKER = /(\[v1\.\d+:[^\]]+#c\d+\])/;
 let quotes = {};
 
+function fit() {
+  $("q").style.height = "auto";
+  $("q").style.height = Math.min($("q").scrollHeight + 2, 160) + "px";
+}
+
 async function ask(question) {
-  $("go").disabled = true;
+  if (!question) { $("q").focus(); return; }
+  $("go").setAttribute("aria-busy", "true");
   $("go").textContent = "Asking…";
-  $("status").textContent = "";
+  $("status").textContent = "Searching " + ($("version").value ? "release " + $("version").value : "both releases") + "…";
   try {
     const body = { question, top_k: Number($("topk").value) };
     if ($("version").value) body.version = $("version").value;
     const res = await fetch("/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     render(await res.json());
   } catch (err) {
-    $("answer").replaceChildren(el("p", { className: "refused", textContent: "The service didn't respond. Check that it is running, then ask again." }));
+    $("status").textContent = "Answer";
+    $("answer").replaceChildren(refusal("No response", "The service didn't respond. Check that it's running, then ask again."));
   } finally {
-    $("go").disabled = false;
+    $("go").removeAttribute("aria-busy");
     $("go").textContent = "Ask";
   }
+}
+
+function refusal(title, text) {
+  return el("div", { className: "refused" }, [el("strong", { textContent: title }), el("p", { textContent: text })]);
+}
+
+function marker(id, version) {
+  const page = id.split(":")[1].split("/").pop();
+  const btn = el("button", { type: "button", className: `cite ${vclass(version)}`, textContent: `${version} · ${page}`, title: id });
+  btn.setAttribute("aria-pressed", "false");
+  btn.setAttribute("aria-label", `Source in release ${version}: ${id}`);
+  btn.addEventListener("click", () => openChunk(id, btn));
+  return btn;
 }
 
 function render(data) {
   quotes = {};
   for (const c of data.citations) (quotes[c.chunk_id] ||= []).push(c.quote);
   const secs = (data.latency_ms / 1000).toFixed(1);
+  const releases = new Set(data.citations.map((c) => c.version));
   $("status").textContent = data.refused
-    ? `Not answered, ${secs} s`
-    : `Answered from ${new Set(data.citations.map((c) => c.version)).size === 2 ? "both releases" : "release " + data.citations[0].version}, ${secs} s`;
+    ? `Not answered · ${secs} s`
+    : `Answer · ${data.citations.length} quote${data.citations.length === 1 ? "" : "s"} checked · ${releases.size === 2 ? "both releases" : "release " + [...releases][0]} · ${secs} s`;
 
   if (data.refused) {
-    $("answer").replaceChildren(el("p", { className: "refused", textContent: data.answer }));
+    $("answer").replaceChildren(refusal("Not in the documentation", data.answer));
   } else {
-    const p = el("p");
-    const parts = data.answer.split(/(\[[^\]]+#c\d+\])/);
-    for (const part of parts) {
-      const m = part.match(/^\[(v(1\.\d+):[^\]]+)\]$/);
-      if (m) {
-        const btn = el("button", { type: "button", className: `cite ${vclass(m[2])}`, textContent: m[2], title: m[1] });
-        btn.setAttribute("aria-pressed", "false");
-        btn.setAttribute("aria-label", `Source in release ${m[2]}: ${m[1]}`);
-        btn.addEventListener("click", () => openChunk(m[1], btn));
-        p.append(btn);
-      } else if (part) {
-        p.append(part);
+    const paras = data.answer.split(/(?<=[.!?])\s+(?=[A-Z])/).map((sentence) => {
+      const p = el("p");
+      for (const part of sentence.split(MARKER)) {
+        const m = part.match(/^\[(v(1\.\d+):[^\]]+)\]$/);
+        if (m) p.append(marker(m[1], m[2]));
+        else if (part) p.append(part);
       }
-    }
-    $("answer").replaceChildren(p);
-    const first = p.querySelector(".cite");
+      return p;
+    });
+    $("answer").replaceChildren(...paras);
+    const first = $("answer").querySelector(".cite");
     if (first) openChunk(first.title, first);
   }
-  const list = $("retrieved-list");
-  list.replaceChildren(...data.retrieved_chunk_ids.map((id) => el("li", { textContent: id })));
+  $("retrieved-list").replaceChildren(...data.retrieved_chunk_ids.map((id) => el("li", { textContent: id })));
   $("retrieved").hidden = data.retrieved_chunk_ids.length === 0;
 }
 
@@ -200,33 +230,36 @@ async function openChunk(id, btn) {
   const res = await fetch("/chunk?id=" + encodeURIComponent(id));
   const c = await res.json();
   if (c.error) {
-    $("chunk").replaceChildren(el("p", { className: "empty", textContent: c.error }));
+    $("chunk").replaceChildren(el("p", { className: "label", textContent: "Source" }), el("p", { className: "empty", textContent: c.error }));
     return;
   }
-  const pre = el("pre");
-  const marks = (quotes[id] || []).filter((q) => c.text.includes(q));
+  const text = el("p", { className: "text" });
   let rest = c.text;
-  for (const q of marks.sort((a, b) => c.text.indexOf(a) - c.text.indexOf(b))) {
+  const found = (quotes[id] || []).filter((q) => c.text.includes(q));
+  for (const q of found.sort((a, b) => c.text.indexOf(a) - c.text.indexOf(b))) {
     const at = rest.indexOf(q);
     if (at < 0) continue;
-    pre.append(rest.slice(0, at), el("mark", { textContent: q }));
+    text.append(rest.slice(0, at), el("mark", { textContent: q }));
     rest = rest.slice(at + q.length);
   }
-  pre.append(rest);
+  text.append(rest);
+  $("chunk").className = `panel chunk ${vclass(c.version)}`;
   $("chunk").replaceChildren(
-    el("div", { className: `chunk ${vclass(c.version)}` }, [
-      el("p", { className: "where", textContent: `Kubernetes ${c.version}: ${c.title} › ${c.section}` }),
-      el("p", { className: "id", textContent: c.chunk_id }),
-      pre,
-    ])
+    el("p", { className: "label", textContent: `Source · ${c.version} · ${c.doc_id}` }),
+    el("p", { className: "where", textContent: `${c.title} › ${c.section}` }),
+    el("p", { className: "id", textContent: c.chunk_id }),
+    text,
   );
-  pre.querySelector("mark")?.scrollIntoView({ block: "nearest" });
+  text.querySelector("mark")?.scrollIntoView({ block: "nearest" });
 }
 
 $("ask").addEventListener("submit", (e) => { e.preventDefault(); ask($("q").value.trim()); });
-$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) $("ask").requestSubmit(); });
+$("q").addEventListener("input", fit);
+$("q").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("ask").requestSubmit(); }
+});
 document.querySelectorAll(".examples button").forEach((b) =>
-  b.addEventListener("click", () => { $("q").value = b.textContent; ask(b.textContent); })
+  b.addEventListener("click", () => { $("q").value = b.textContent; fit(); ask(b.textContent); })
 );
 </script>
 </body>
