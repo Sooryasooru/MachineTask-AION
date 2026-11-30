@@ -247,8 +247,8 @@ flowchart LR
 
 | | Holdout3 | Holdout2 | Holdout | Test |
 |---|---|---|---|---|
-| Week one, runs 1 / 2 / 3 | – | – | – | 63.9 / 75.0 / 86.1% |
-| Week two, after clean-up | – | – | 70.0% | 86.1% |
+| First try, runs 1 / 2 / 3 | – | – | – | 63.9 / 75.0 / 86.1% |
+| Second try, after clean-up | – | – | 70.0% | 86.1% |
 | After the retry and quote fixes | – | 69.2% | 80.0% | 94.4% |
 | After the stage notes | – | 84.6% | 95.0% | 94.4% |
 | After the release-name rule | 83.3% | 84.6% | 95.0% | 94.4% |
