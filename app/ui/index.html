@@ -124,7 +124,7 @@
   .nav button { width: 28px; height: 28px; border: 1px solid var(--rule); border-radius: 7px; background: transparent; cursor: pointer; line-height: 1; }
   .nav button:hover { border-color: var(--ink); }
   .chunk .where { font-size: 0.95rem; font-weight: 500; margin: 0 0 2px; }
-  .chunk .id { font: 0.75rem var(--mono); color: var(--muted); word-break: break-all; margin: 0 0 14px; }
+  .chunk .id { font: 0.75rem var(--mono); color: var(--muted); overflow-wrap: anywhere; margin: 0 0 14px; }
   .chunk .uncited { font-size: 0.85rem; color: var(--muted); background: var(--hush); border-radius: 6px; padding: 6px 10px; margin: 0 0 14px; }
   .chunk .text { white-space: pre-wrap; font: 0.98rem/1.7 var(--serif); color: var(--body); margin: 0; max-height: 62vh; overflow: auto; }
   .chunk mark { color: inherit; border-radius: 2px; padding: 1px 2px; }
@@ -139,7 +139,7 @@
   .groups h3.v127 { color: var(--r127); } .groups h3.v131 { color: var(--r131); }
   .groups ul { list-style: none; margin: 0; padding: 0; }
   .groups button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 5px; padding: 3px 6px;
-    font: 0.74rem/1.5 var(--mono); color: var(--muted); cursor: pointer; word-break: break-all; }
+    font: 0.74rem/1.5 var(--mono); color: var(--muted); cursor: pointer; overflow-wrap: anywhere; }
   .groups button:hover { background: var(--hush); color: var(--ink); }
   .groups button.cited { color: var(--ink); }
   .groups button.cited::after { content: " · cited"; font-family: var(--sans); color: var(--muted); }
