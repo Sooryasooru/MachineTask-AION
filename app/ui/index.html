@@ -9,12 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <style>
   :root {
+    color-scheme: light dark;
     --stone: #eef1ec;
     --card: #fbfcfa;
     --ink: #1f2a24;
     --muted: #5b6660;
+    --faint: #87918b;
     --rule: #cfd6d0;
     --hush: #e4e8e3;
+    --body: #34403a;
     --r127: #a0661b;
     --r127-soft: #f3e6d2;
     --r127-deep: #6e440f;
@@ -25,10 +28,29 @@
     --serif: "Source Serif 4", Georgia, serif;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --stone: #161b18;
+      --card: #1e2420;
+      --ink: #e6ebe7;
+      --muted: #a3ada7;
+      --faint: #7d8781;
+      --rule: #343d38;
+      --hush: #262d29;
+      --body: #d3dad5;
+      --r127: #d39a4c;
+      --r127-soft: #3a2c19;
+      --r127-deep: #efc690;
+      --r131: #c27fb0;
+      --r131-soft: #34212f;
+      --r131-deep: #e8b9da;
+    }
+  }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--stone); color: var(--ink); font: 16px/1.5 var(--sans); }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   button, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
 
   .page { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; }
 
@@ -43,28 +65,43 @@
   form { margin-top: 22px; display: flex; gap: 8px; align-items: stretch; }
   textarea { flex: 1; min-height: 48px; max-height: 160px; resize: none; overflow-y: auto; padding: 12px 14px; line-height: 1.4;
     background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
-  textarea::placeholder { color: #87918b; }
+  textarea::placeholder { color: var(--faint); }
   select { padding: 0 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; font-size: 0.92rem; color: var(--muted); cursor: pointer; }
-  button[type=submit] { padding: 0 24px; background: var(--ink); color: var(--stone); border: 0; border-radius: 10px; font-weight: 500; cursor: pointer; }
-  button[type=submit]:hover { background: #33433a; }
-  button[type=submit][aria-busy=true] { cursor: progress; background: #4a5a51; }
+  button[type=submit] { min-width: 112px; padding: 0 24px; background: var(--ink); color: var(--stone); border: 0; border-radius: 10px; font-weight: 500; cursor: pointer; }
+  button[type=submit]:hover { opacity: 0.88; }
+  button[type=submit]:disabled { cursor: progress; opacity: 0.6; }
 
   .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .examples button { border: 1px solid var(--rule); background: transparent; border-radius: 999px; padding: 5px 12px;
     font-size: 0.85rem; color: var(--muted); cursor: pointer; text-align: left; }
   .examples button:hover { border-color: var(--ink); color: var(--ink); }
+  .examples button:disabled { opacity: 0.5; cursor: progress; }
 
   main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-top: 24px; align-items: start; }
   .panel { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; }
   .label { font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; }
-
-  .claims p { font-size: 1.04rem; line-height: 1.7; margin: 0 0 12px; }
-  .claims p:last-child { margin-bottom: 0; }
   .empty { color: var(--muted); margin: 0; }
+
+  /* Start screen: the three things every answer goes through. */
+  .how { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .how li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 2px 10px; margin-bottom: 14px; }
+  .how li::before { content: counter(step); grid-row: span 2; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--rule);
+    font: 500 0.78rem/22px var(--mono); text-align: center; color: var(--muted); }
+  .how strong { font-weight: 500; }
+  .how span { color: var(--muted); font-size: 0.92rem; }
+
+  /* Claims: one per line, with a bar in the colour of the release it cites. */
+  .claim { position: relative; font-size: 1.04rem; line-height: 1.7; margin: 0 0 12px; padding-left: 14px; }
+  .claim::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--rule); }
+  .claim.v127::before { background: var(--r127); }
+  .claim.v131::before { background: var(--r131); }
+  .claim.both::before { background: linear-gradient(var(--r127) 50%, var(--r131) 50%); }
+  .claim.note { color: var(--muted); font-size: 0.96rem; }
+  .claim:last-child { margin-bottom: 0; }
 
   .refused { background: var(--hush); border-radius: 10px; padding: 14px 16px; }
   .refused strong { display: block; font-weight: 500; margin-bottom: 4px; }
-  .refused p { margin: 0; color: #3b4741; line-height: 1.6; }
+  .refused p { margin: 0; color: var(--body); line-height: 1.6; }
 
   .cite { font: 500 0.74rem/1 var(--mono); padding: 4px 7px; margin: 0 2px; border-radius: 5px; border: 0; cursor: pointer; vertical-align: 1px; }
   .cite.v127 { background: var(--r127-soft); color: var(--r127-deep); }
@@ -72,20 +109,40 @@
   .cite[aria-pressed=true].v127 { box-shadow: 0 0 0 2px var(--r127); }
   .cite[aria-pressed=true].v131 { box-shadow: 0 0 0 2px var(--r131); }
 
+  /* Waiting: honest about what is happening and how long it can take. */
+  .wait p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; max-width: 60ch; }
+  .bar { height: 12px; border-radius: 6px; background: var(--hush); margin-bottom: 10px; }
+  .bar:nth-child(3) { width: 92%; } .bar:nth-child(4) { width: 76%; } .bar:nth-child(5) { width: 84%; }
+
   .evidence { position: sticky; top: 16px; }
   .chunk { border-left: 4px solid var(--rule); border-radius: 0 12px 12px 0; }
   .chunk.v127 { border-left-color: var(--r127); }
   .chunk.v131 { border-left-color: var(--r131); }
+  .chunk-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 12px; }
+  .chunk-head .label { margin: 0; }
+  .nav { display: flex; align-items: center; gap: 4px; font: 0.78rem var(--mono); color: var(--muted); white-space: nowrap; }
+  .nav button { width: 28px; height: 28px; border: 1px solid var(--rule); border-radius: 7px; background: transparent; cursor: pointer; line-height: 1; }
+  .nav button:hover { border-color: var(--ink); }
   .chunk .where { font-size: 0.95rem; font-weight: 500; margin: 0 0 2px; }
   .chunk .id { font: 0.75rem var(--mono); color: var(--muted); word-break: break-all; margin: 0 0 14px; }
-  .chunk .text { white-space: pre-wrap; font: 0.98rem/1.7 var(--serif); color: #34403a; margin: 0; max-height: 62vh; overflow: auto; }
+  .chunk .uncited { font-size: 0.85rem; color: var(--muted); background: var(--hush); border-radius: 6px; padding: 6px 10px; margin: 0 0 14px; }
+  .chunk .text { white-space: pre-wrap; font: 0.98rem/1.7 var(--serif); color: var(--body); margin: 0; max-height: 62vh; overflow: auto; }
   .chunk mark { color: inherit; border-radius: 2px; padding: 1px 2px; }
   .chunk.v127 mark { background: var(--r127-soft); box-shadow: inset 0 -2px var(--r127); }
   .chunk.v131 mark { background: var(--r131-soft); box-shadow: inset 0 -2px var(--r131); }
 
+  /* Passages searched, grouped by release; the cited ones are marked. */
   details { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hush); color: var(--muted); font-size: 0.85rem; }
   details summary { cursor: pointer; }
-  details ul { margin: 10px 0 0; padding-left: 18px; font: 0.76rem/1.8 var(--mono); }
+  .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 12px; }
+  .groups h3 { font: 500 0.8rem var(--sans); margin: 0 0 6px; }
+  .groups h3.v127 { color: var(--r127); } .groups h3.v131 { color: var(--r131); }
+  .groups ul { list-style: none; margin: 0; padding: 0; }
+  .groups button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 5px; padding: 3px 6px;
+    font: 0.74rem/1.5 var(--mono); color: var(--muted); cursor: pointer; word-break: break-all; }
+  .groups button:hover { background: var(--hush); color: var(--ink); }
+  .groups button.cited { color: var(--ink); }
+  .groups button.cited::after { content: " · cited"; font-family: var(--sans); color: var(--muted); }
 
   @media (max-width: 880px) {
     form { flex-wrap: wrap; }
@@ -94,10 +151,13 @@
     button[type=submit] { flex: 1; min-height: 42px; }
     main { grid-template-columns: 1fr; }
     .evidence { position: static; }
+    .groups { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .chunk { animation: show 180ms ease-out; }
     @keyframes show { from { opacity: 0; transform: translateX(6px); } to { opacity: 1; transform: none; } }
+    .bar { animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.45; } }
   }
 </style>
 </head>
@@ -134,12 +194,19 @@
   </div>
 
   <main>
-    <section class="panel" aria-live="polite">
-      <p class="label" id="status">Answer</p>
-      <div id="answer" class="claims"><p class="empty">Ask a question, or pick one of the examples above.</p></div>
+    <section class="panel" aria-live="polite" aria-busy="false" id="answer-panel">
+      <p class="label" id="status">How each answer is made</p>
+      <div id="answer">
+        <ol class="how">
+          <li><strong>Search both releases</strong><span>Keyword and meaning search over the 1.27 and 1.31 docs, kept apart so one release can't answer for the other.</span></li>
+          <li><strong>Draft from passages only</strong><span>The model writes each claim with a quote from the passage it relies on.</span></li>
+          <li><strong>Check every quote</strong><span>Code confirms each quote appears word for word in its source. If nothing checks out, the answer is a refusal.</span></li>
+        </ol>
+        <p class="empty">Ask a question, or pick one of the examples above.</p>
+      </div>
       <details id="retrieved" hidden>
-        <summary>Passages searched</summary>
-        <ul id="retrieved-list"></ul>
+        <summary id="retrieved-summary">Passages searched</summary>
+        <div class="groups" id="groups"></div>
       </details>
     </section>
     <aside class="evidence">
@@ -156,30 +223,63 @@ const el = (tag, props = {}, kids = []) => {
   return node;
 };
 const vclass = (v) => (v === "1.27" ? "v127" : "v131");
+const versionOf = (id) => id.slice(1, id.indexOf(":"));
 const MARKER = /(\[v1\.\d+:[^\]]+#c\d+\])/;
-let quotes = {};
+const CLIENT_TIMEOUT_MS = 40000;  // the server gives up at 30 s; this only catches a dead connection
+
+let quotes = {};       // chunk_id -> quotes cited from it
+let cited = new Set();  // chunk_ids the answer cites
+let chunkRequest = 0;   // newest /chunk request; older replies are ignored
 
 function fit() {
   $("q").style.height = "auto";
   $("q").style.height = Math.min($("q").scrollHeight + 2, 160) + "px";
 }
 
+function setBusy(busy) {
+  $("go").disabled = busy;
+  $("go").textContent = busy ? "Asking…" : "Ask";
+  document.querySelectorAll(".examples button").forEach((b) => (b.disabled = busy));
+  $("answer-panel").setAttribute("aria-busy", String(busy));
+}
+
+function showWaiting(scope) {
+  const started = performance.now();
+  const tick = () => ($("status").textContent = `Working · ${((performance.now() - started) / 1000).toFixed(0)} s`);
+  tick();
+  const timer = setInterval(tick, 1000);
+  $("answer").replaceChildren(el("div", { className: "wait" }, [
+    el("p", { textContent: `Searching ${scope}, drafting an answer and checking every quote against its source. ` +
+      "Most answers take about 2 seconds. A refusal can take up to 20, because the service searches a second time before saying no." }),
+    el("div", { className: "bar" }), el("div", { className: "bar" }), el("div", { className: "bar" }),
+  ]));
+  $("retrieved").hidden = true;
+  return () => clearInterval(timer);
+}
+
 async function ask(question) {
   if (!question) { $("q").focus(); return; }
-  $("go").setAttribute("aria-busy", "true");
-  $("go").textContent = "Asking…";
-  $("status").textContent = "Searching " + ($("version").value ? "release " + $("version").value : "both releases") + "…";
+  if ($("go").disabled) return;
+  setBusy(true);
+  const stop = showWaiting($("version").value ? "release " + $("version").value : "both releases");
   try {
     const body = { question, top_k: Number($("topk").value) };
     if ($("version").value) body.version = $("version").value;
-    const res = await fetch("/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    render(await res.json());
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(CLIENT_TIMEOUT_MS),
+    });
+    const data = await res.json();
+    if (typeof data.answer !== "string" || !Array.isArray(data.citations)) throw new Error("unexpected reply");
+    render(data);
   } catch (err) {
-    $("status").textContent = "Answer";
-    $("answer").replaceChildren(refusal("No response", "The service didn't respond. Check that it's running, then ask again."));
+    $("status").textContent = "No answer";
+    $("answer").replaceChildren(refusal("No response", "The service didn't send a usable reply. Check that it's running, then ask again."));
   } finally {
-    $("go").removeAttribute("aria-busy");
-    $("go").textContent = "Ask";
+    stop();
+    setBusy(false);
   }
 }
 
@@ -190,15 +290,30 @@ function refusal(title, text) {
 function marker(id, version) {
   const page = id.split(":")[1].split("/").pop();
   const btn = el("button", { type: "button", className: `cite ${vclass(version)}`, textContent: `${version} · ${page}`, title: id });
+  btn.dataset.id = id;
   btn.setAttribute("aria-pressed", "false");
   btn.setAttribute("aria-label", `Source in release ${version}: ${id}`);
-  btn.addEventListener("click", () => openChunk(id, btn));
+  btn.addEventListener("click", () => openChunk(id, btn).then(reveal));
   return btn;
+}
+
+function claim(sentence) {
+  const p = el("p", { className: "claim" });
+  const versions = new Set();
+  for (const part of sentence.split(MARKER)) {
+    const m = part.match(/^\[(v(1\.\d+):[^\]]+)\]$/);
+    if (m) { p.append(marker(m[1], m[2])); versions.add(m[2]); }
+    else if (part) p.append(part);
+  }
+  // Sentences without a marker are written by code (stage notes, "no passage found" lines).
+  p.classList.add(versions.size === 0 ? "note" : versions.size === 2 ? "both" : vclass([...versions][0]));
+  return p;
 }
 
 function render(data) {
   quotes = {};
   for (const c of data.citations) (quotes[c.chunk_id] ||= []).push(c.quote);
+  cited = new Set(data.citations.map((c) => c.chunk_id));
   const secs = (data.latency_ms / 1000).toFixed(1);
   const releases = new Set(data.citations.map((c) => c.version));
   $("status").textContent = data.refused
@@ -207,33 +322,79 @@ function render(data) {
 
   if (data.refused) {
     $("answer").replaceChildren(refusal("Not in the documentation", data.answer));
+    resetSource();
   } else {
-    const paras = data.answer.split(/(?<=[.!?])\s+(?=[A-Z])/).map((sentence) => {
-      const p = el("p");
-      for (const part of sentence.split(MARKER)) {
-        const m = part.match(/^\[(v(1\.\d+):[^\]]+)\]$/);
-        if (m) p.append(marker(m[1], m[2]));
-        else if (part) p.append(part);
-      }
-      return p;
-    });
-    $("answer").replaceChildren(...paras);
+    $("answer").replaceChildren(...data.answer.split(/(?<=[.!?])\s+(?=[A-Z])/).map(claim));
     const first = $("answer").querySelector(".cite");
-    if (first) openChunk(first.title, first);
+    if (first) openChunk(first.dataset.id, first); else resetSource();
   }
-  $("retrieved-list").replaceChildren(...data.retrieved_chunk_ids.map((id) => el("li", { textContent: id })));
-  $("retrieved").hidden = data.retrieved_chunk_ids.length === 0;
+  renderRetrieved(data.retrieved_chunk_ids || []);
+}
+
+function renderRetrieved(ids) {
+  const groups = ["1.27", "1.31"].map((v) => {
+    const mine = ids.filter((id) => versionOf(id) === v);
+    if (!mine.length) return null;
+    const items = mine.map((id) => {
+      const b = el("button", { type: "button", textContent: id.split(":")[1], title: id, className: cited.has(id) ? "cited" : "" });
+      b.addEventListener("click", () => openChunk(id, null).then(reveal));
+      return el("li", {}, b);
+    });
+    return el("div", {}, [el("h3", { className: vclass(v), textContent: `${v} · ${mine.length}` }), el("ul", {}, items)]);
+  }).filter(Boolean);
+  $("groups").replaceChildren(...groups);
+  $("retrieved-summary").textContent = `Passages searched (${ids.length}), ${cited.size} cited`;
+  $("retrieved").hidden = ids.length === 0;
+}
+
+function resetSource() {
+  $("chunk").className = "panel chunk";
+  $("chunk").replaceChildren(el("p", { className: "label", textContent: "Source" }),
+    el("p", { className: "empty", textContent: "No passage is cited. Open “Passages searched” to read what the search found." }));
 }
 
 // Markdown wraps lines at ~80 characters; join those, but keep paragraph breaks and
 // list items. Applied per piece after the quotes are matched, so highlights stay exact.
 const tidy = (s) => s.replace(/([^\n])\n(?!\n|\s*(?:[*-]|\d+\.)\s)/g, "$1 ");
 
+// On narrow screens the source sits below the answer, so bring it into view after a click.
+function reveal() {
+  if (matchMedia("(max-width: 880px)").matches) $("chunk").scrollIntoView({ block: "start" });
+}
+
+function citeButtons() { return [...document.querySelectorAll("#answer .cite")]; }
+
+function step(delta) {
+  const all = citeButtons();
+  if (!all.length) return;
+  const now = all.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+  const next = all[(now + delta + all.length) % all.length];
+  openChunk(next.dataset.id, next);
+  next.focus({ preventScroll: true });
+}
+
+function navigation(btn) {
+  const all = citeButtons();
+  if (!btn || all.length < 2) return null;
+  const prev = el("button", { type: "button", textContent: "‹", ariaLabel: "Previous quote" });
+  const next = el("button", { type: "button", textContent: "›", ariaLabel: "Next quote" });
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  return el("div", { className: "nav" }, [prev, el("span", { textContent: `${all.indexOf(btn) + 1} of ${all.length}` }), next]);
+}
+
 async function openChunk(id, btn) {
-  document.querySelectorAll(".cite").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-  const res = await fetch("/chunk?id=" + encodeURIComponent(id));
-  const c = await res.json();
+  citeButtons().forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  const mine = ++chunkRequest;
+  let c;
+  try {
+    c = await (await fetch("/chunk?id=" + encodeURIComponent(id))).json();
+  } catch (err) {
+    c = { error: "The passage couldn't be loaded." };
+  }
+  if (mine !== chunkRequest) return;  // a newer click won
   if (c.error) {
+    $("chunk").className = "panel chunk";
     $("chunk").replaceChildren(el("p", { className: "label", textContent: "Source" }), el("p", { className: "empty", textContent: c.error }));
     return;
   }
@@ -247,11 +408,15 @@ async function openChunk(id, btn) {
     rest = rest.slice(at + q.length);
   }
   text.append(tidy(rest));
+  const head = el("div", { className: "chunk-head" }, [el("p", { className: "label", textContent: `Source · ${c.version} · ${c.doc_id}` })]);
+  const nav = navigation(btn);
+  if (nav) head.append(nav);
   $("chunk").className = `panel chunk ${vclass(c.version)}`;
   $("chunk").replaceChildren(
-    el("p", { className: "label", textContent: `Source · ${c.version} · ${c.doc_id}` }),
+    head,
     el("p", { className: "where", textContent: c.section && c.section !== c.title ? `${c.title} › ${c.section}` : c.title }),
     el("p", { className: "id", textContent: c.chunk_id }),
+    ...(cited.has(id) ? [] : [el("p", { className: "uncited", textContent: "The search found this passage, but the answer doesn't cite it." })]),
     text,
   );
   text.querySelector("mark")?.scrollIntoView({ block: "nearest" });
@@ -261,6 +426,11 @@ $("ask").addEventListener("submit", (e) => { e.preventDefault(); ask($("q").valu
 $("q").addEventListener("input", fit);
 $("q").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("ask").requestSubmit(); }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("textarea, select") || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowRight") step(1);
+  if (e.key === "ArrowLeft") step(-1);
 });
 document.querySelectorAll(".examples button").forEach((b) =>
   b.addEventListener("click", () => { $("q").value = b.textContent; fit(); ask(b.textContent); })
